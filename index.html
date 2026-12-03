@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate &amp; Macro Academy — IMF-Grade Executive Policy &amp; Finance Platform</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-main: #070B14;
+      --bg-glass: rgba(15, 23, 42, 0.72);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+    }
+    html:not(.dark) {
+      --bg-main: #F4F6FA;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --border-glass: rgba(15, 23, 42, 0.09);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-editorial { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.01em; }
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+    }
+    .ambient-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .dark .ambient-bg::before {
+      content: ''; position: absolute; top: -15%; left: 10%; width: 55vw; height: 55vw;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.11) 0%, transparent 65%); filter: blur(60px);
+    }
+    .dark .ambient-bg::after {
+      content: ''; position: absolute; bottom: -20%; right: 5%; width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.09) 0%, rgba(245, 158, 11, 0.05) 45%, transparent 70%); filter: blur(70px);
+    }
+    .eq-box {
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.9rem 1.15rem; border-radius: 0.75rem; border-left: 3px solid #f59e0b;
+      overflow-x: auto; font-size: 0.85rem; line-height: 1.6;
+    }
+    .dark .eq-box { background: rgba(15, 23, 42, 0.95); color: #fde68a; border: 1px solid rgba(255,255,255,0.07); border-left: 3px solid #f59e0b; }
+    html:not(.dark) .eq-box { background: #FEF3C7; color: #78350F; }
+    .glossary-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.05rem 0.45rem; border-radius: 0.375rem; font-size: 0.82em; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; vertical-align: baseline;
+      border-bottom: 1px dashed currentColor;
+    }
+    .dark .glossary-pill { background: rgba(99, 102, 241, 0.16); color: #a5b4fc; }
+    .dark .glossary-pill:hover { background: rgba(99, 102, 241, 0.32); color: #fff; }
+    html:not(.dark) .glossary-pill { background: rgba(79, 70, 229, 0.1); color: #4338ca; }
+    html:not(.dark) .glossary-pill:hover { background: rgba(79, 70, 229, 0.2); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    input[type="range"] { accent-color: #6366f1; cursor: pointer; }
+    .accent-emerald input[type="range"] { accent-color: #10b981; }
+    .accent-amber input[type="range"] { accent-color: #f59e0b; }
+    .drawer-closed { transform: translateX(100%); }
+    .drawer-open { transform: translateX(0); }
+    .photo-zoom img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .photo-zoom:hover img { transform: scale(1.06); }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] summary .acc-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <div class="ambient-bg"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Glossary Popover Modal -->
+  <div id="glossary-modal" onclick="if(event.target===this) closeGlossary()" class="fixed inset-0 z-[65] bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-white/15 shadow-2xl p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <span id="gl-cat" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Glossary</span>
+          <h3 id="gl-term" class="font-editorial text-2xl text-slate-900 dark:text-white mt-1">Term</h3>
+        </div>
+        <button onclick="closeGlossary()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p id="gl-def" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div id="gl-note" class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-white/5 text-[11px] text-slate-600 dark:text-slate-400"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebar-overlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+  <div class="relative z-10 flex min-h-screen">
+    <!-- PERSISTENT LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 xl:w-80 glass-card border-r border-slate-200/80 dark:border-white/10 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-5 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between">
+        <button onclick="navigateTo('dashboard')" class="flex items-center gap-3 text-left group cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-emerald-500 to-amber-500 p-[1px] shadow-lg shrink-0">
+            <div class="w-full h-full rounded-[11px] bg-slate-950 flex items-center justify-center">
+              <i data-lucide="globe-2" class="w-5 h-5 text-white group-hover:rotate-12 transition-transform"></i>
+            </div>
+          </div>
+          <div>
+            <div class="font-editorial text-2xl leading-none text-slate-900 dark:text-white">Climate &amp; Macro</div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mt-0.5">IMF-Style Academy</div>
+          </div>
+        </button>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/50 dark:hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5" id="sidebar-nav"></nav>
+
+      <div class="p-3 border-t border-slate-200/80 dark:border-white/10 space-y-2">
+        <button onclick="navigateTo('vault')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/10">
+          <span class="flex items-center gap-2.5"><i data-lucide="bookmark-check" class="w-4 h-4 text-amber-500"></i> Briefings &amp; Notes Vault</span>
+          <span id="vault-count-badge" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25">0</span>
+        </button>
+        <div class="px-3.5 py-1 flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>DEC 2026 ED.</span>
+          <span>SCF BA7 • GCF 15TH</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 glass-card border-b border-slate-200/80 dark:border-white/10 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 max-w-xl">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-white/10">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)" onfocus="handleGlobalSearch(this.value)" placeholder="Search modules, glossary, COP31 dialogues, DIGNAD, PSAA..." class="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60" />
+            <div id="global-search-results" class="hidden absolute top-full left-0 right-0 mt-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden z-50 max-h-80 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Mastery</span>
+            <div class="w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="top-mastery-bar" class="h-full bg-gradient-to-r from-indigo-500 via-emerald-500 to-amber-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="top-mastery-pct" class="font-mono text-xs font-semibold text-slate-900 dark:text-white">0%</span>
+          </div>
+
+          <button onclick="toggleTheme()" title="Toggle Light/Dark Editorial Theme" class="p-2 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10 cursor-pointer">
+            <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+
+          <button onclick="toggleTutorDrawer(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/25 cursor-pointer">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+            <span class="hidden sm:inline">IMF &amp; Policy Tutor</span>
+            <span class="sm:hidden">Tutor</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"></main>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER IMF & CLIMATE POLICY TUTOR DRAWER -->
+  <div id="tutor-backdrop" onclick="toggleTutorDrawer(false)" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-40 hidden"></div>
+  <aside id="tutor-drawer" class="fixed top-0 right-0 z-50 h-screen w-full sm:w-[450px] bg-white dark:bg-[#0B1120] border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col transition-transform duration-300 drawer-closed">
+    <div class="p-4 border-b border-slate-200 dark:border-white/10 bg-slate-950 text-white flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h2 class="font-editorial text-xl tracking-wide">IMF &amp; Climate Policy Tutor</h2>
+        </div>
+        <p id="tutor-context-badge" class="text-[11px] font-mono text-slate-400 mt-0.5 truncate max-w-[320px]">Synced: Executive Dashboard</p>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="clearTutorChat()" title="Clear Chat" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        <button onclick="toggleTutorDrawer(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+    <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-white/10 flex flex-wrap gap-1.5">
+      <button onclick="sendQuickTutor('Explain the intuition behind this formula or economic mechanism step-by-step.')" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-amber-500 cursor-pointer">Explain the intuition behind this formula</button>
+      <button onclick="sendQuickTutor('Give me a sharp COP31 Antalya negotiation angle and bloc fault line on this topic.')" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 cursor-pointer">Give me a COP31 negotiation angle</button>
+      <button onclick="sendQuickTutor('Stress-test my understanding with 2 rigorous IMF/GCF Board-level questions.')" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 cursor-pointer">Stress-test my understanding</button>
+      <button onclick="sendQuickTutor('Compare this directly with current GCF operational practice and MCF complementarity.')" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-500 cursor-pointer">Compare with GCF practice</button>
+    </div>
+
+    <div id="tutor-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50 dark:bg-[#070B14]"></div>
+
+    <form onsubmit="handleTutorSubmit(event)" class="p-3 bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-white/10 flex items-end gap-2">
+      <textarea id="tutor-input" rows="2" placeholder="Ask for treaty citations, DIGNAD math, GCF criteria, or a policy brief..." class="flex-1 resize-none rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <button type="submit" id="tutor-send-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shrink-0 cursor-pointer">Send</button>
+    </form>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. CURATED PHOTOGRAPHY & INTERACTIVE GLOSSARY
+    // =========================================================================
+    const PHOTOS = {
+      hero: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80',
+      track1: 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1000&q=80',
+      track2: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
+      track3: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80',
+      cop28: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80',
+      cop29: 'https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=900&q=80',
+      cop30: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80',
+      cop31: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=900&q=80'
+    };
+
+    const GLOSSARY = {
+      'CBDR-RC': { cat: 'UNFCCC Law', def: 'Common But Differentiated Responsibilities and Respective Capabilities (UNFCCC Art. 3.1). Recognizes that all states share the duty to address climate change, but historical emissions and economic capacity justify differentiated obligations.', note: 'Paris Agreement added the qualifier "in the light of different national circumstances" to soften the rigid 1992 Annex I / Non-Annex I firewall.' },
+      'Art21c': { cat: 'Paris Agreement', def: 'Article 2.1(c) calls for "making finance flows consistent with a pathway towards low greenhouse gas emissions and climate-resilient development."', note: 'Developing countries insist Art. 2.1(c) must complement—never replace—developed countries’ public finance provision duty under Art. 9.1.' },
+      'ETF': { cat: 'Transparency', def: 'Enhanced Transparency Framework (Paris Art. 13). Replaced the bifurcated Annex I/Non-Annex I reporting system with common Modalities, Procedures, and Guidelines (MPGs) via Biennial Transparency Reports (BTRs).', note: 'BTR1 was due Dec 31, 2024; GEF CBIT supports EMDEs in building GHG inventory and MRV systems.' },
+      'IncrementalCost': { cat: 'Climate Finance', def: 'The additional cost of transforming a business-as-usual development project into a low-emission or climate-resilient project (e.g., the extra capex to elevate a coastal bridge by 1.5m for sea-level rise).', note: 'SCF BA7 distinguishes incremental cost accounting (used by GEF/GCF for adaptation rationale) from total investment cost accounting.' },
+      'MinConcessionality': { cat: 'Blended Finance', def: 'A core DFI Enhanced Principle requiring public funds to provide the smallest subsidy strictly necessary to make a project bankable and crowd in private capital—avoiding windfall profits or crowding out commercial lenders.', note: 'Heavily scrutinized by GCF iTAP under the Efficiency & Effectiveness investment criterion.' },
+      'DSCR': { cat: 'Project Finance', def: 'Debt Service Coverage Ratio = Cash Flow Available for Debt Service (CFADS) / Total Debt Service (Principal + Interest). Commercial project lenders typically require a minimum DSCR of 1.25x–1.35x.', note: 'Concessional tranches lower interest expense and extend tenors, lifting DSCR above commercial hurdle rates.' },
+      'PSAA': { cat: 'GCF Access', def: 'Project-Specific Assessment Approach. Allows a non-accredited national or private entity to access GCF funding for a single high-impact project by undergoing fiduciary/ESS assessment concurrently with the funding proposal.', note: 'Designed to break the 2–4 year institutional accreditation bottleneck.' },
+      'ITAP': { cat: 'GCF Governance', def: 'Independent Technical Advisory Panel. A six-member independent body of technical experts that rigorously reviews every GCF Funding Proposal against the 6 Investment Criteria before Board consideration.', note: 'Weak Climate Rationale or unsubstantiated Paradigm Shift claims are the #1 reasons for ITAP conditions.' },
+      'Weitzman': { cat: 'Environmental Econ', def: 'Martin Weitzman’s (1974) "Prices vs. Quantities" theorem: under abatement cost uncertainty, a price instrument (carbon tax) yields lower expected deadweight loss than a quantity cap (ETS) when the Marginal Abatement Cost (MAC) curve is steeper than the Marginal Damage (MD) curve.', note: 'Because CO2 is a stock pollutant, short-run MD is relatively flat while short-run MAC is steep—favoring carbon taxes or ETS with price collars.' },
+      'CBAM': { cat: 'Climate & Trade', def: 'EU Carbon Border Adjustment Mechanism. Entered its definitive financial phase in 2026, levying a border carbon charge on imports of steel, aluminum, cement, fertilizers, electricity, and hydrogen equal to (EU ETS price − explicit domestic carbon price).', note: 'Creates strong fiscal incentive for EMDE exporters to adopt domestic carbon pricing to retain fiscal rents at home.' },
+      'DIGNAD': { cat: 'IMF Macro Model', def: 'Debt, Investment, Growth, and Natural Disasters. An IMF dynamic general equilibrium model that quantifies the macroeconomic and debt-sustainability payoff of investing ex-ante in climate-resilient public infrastructure.', note: 'Demonstrates that resilient infrastructure—despite costing ~20% more upfront—dramatically lowers post-disaster GDP contraction and reconstruction debt.' },
+      'HRV': { cat: 'Development Econ', def: 'Hausmann–Rodrik–Velasco (2005) Growth Diagnostics. A decision-tree methodology grounded in the Theory of the Second Best to identify the single most binding constraint to private investment and growth.', note: 'Avoids "laundry list" reforms by testing shadow prices, co-movement, bypassing behavior, and "camel vs. hippo" industry survival.' }
+    };
+
+    function gPill(key, label) {
+      return `<button type="button" onclick="openGlossary('${key}')" class="glossary-pill">${label || key}</button>`;
+    }
+
+    function openGlossary(key) {
+      const item = GLOSSARY[key];
+      if (!item) return;
+      document.getElementById('gl-cat').textContent = item.cat;
+      document.getElementById('gl-term').textContent = key === 'Art21c' ? 'Article 2.1(c)' : key === 'IncrementalCost' ? 'Incremental vs. Total Cost' : key === 'MinConcessionality' ? 'Minimum Concessionality' : key;
+      document.getElementById('gl-def').textContent = item.def;
+      document.getElementById('gl-note').innerHTML = `<strong>Practitioner Note:</strong> ${item.note}`;
+      const m = document.getElementById('glossary-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeGlossary() {
+      const m = document.getElementById('glossary-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 2. EXHAUSTIVE 24-ITEM UNFCCC 2023–2026 PROCESS & DIALOGUE TRACKER
+    // =========================================================================
+    const UNFCCC_DIALOGUES = [
+      { id: 'd1', title: 'First Global Stocktake (GST1) & UAE Consensus', cop: 'COP28 Dubai', theme: 'Mitigation & GST', status: 'Concluded', timeline: 'Dec 2023 (Decision 1/CMA.5)', context: 'First collective Paris assessment: called for transitioning away from fossil fuels in energy systems in a just, orderly, and equitable manner, tripling renewable energy capacity and doubling energy efficiency by 2030.', mcfLinkage: 'Directs GCF, GEF, and CIF to prioritize grid modernization, renewable scale-up, and energy transition investments aligned with GST1 signals.' },
+      { id: 'd2', title: 'UAE Dialogue on Implementing the GST Outcomes', cop: 'COP28 Dubai', theme: 'Mitigation & GST', status: 'Active', timeline: 'COP28 (2023) – COP31 (2026) & ongoing', context: 'Annual facilitative dialogue under 1/CMA.5 tracking GST1 follow-up. Marked by scope tensions between developing blocs (means of implementation/finance) vs. developed blocs (covering all GST1 mitigation & adaptation outcomes).', mcfLinkage: 'Feeds implementation gaps directly into COP/CMA guidance to GCF and GEF.' },
+      { id: 'd3', title: 'Second Global Stocktake (GST2)', cop: 'COP31 Antalya', theme: 'Mitigation & GST', status: 'Launched', timeline: 'Nov 2026 – COP33 (2028)', context: 'Formally launched at COP31 Antalya across three phases: Information Collection, Technical Assessment, and Consideration of Outputs to inform 2030/2035 NDC cycles.', mcfLinkage: 'SCF BA7/BA8 and MCF impact reports serve as core financial inputs to GST2.' },
+      { id: 'd4', title: 'UAE Framework for Global Climate Resilience (GGA)', cop: 'COP28 Dubai', theme: 'Adaptation & GGA', status: 'Concluded', timeline: 'COP28 (2023) – COP30 Belém (2025)', context: 'Established 7 thematic targets (water, food, health, ecosystems, infrastructure, poverty, heritage) and 4 dimensional targets (risk, planning, implementation, MEL), launching the 2-year UAE–Belém Work Programme.', mcfLinkage: 'Aligns GCF, AF, and LDCF/SCCF results management frameworks with GGA targets.' },
+      { id: 'd5', title: '59 Voluntary Belém Adaptation Indicators & Methodology Task Force', cop: 'COP30 Belém', theme: 'Adaptation & GGA', status: 'Active', timeline: 'Adopted COP30 (2025) → Operationalized COP31 (2026)', context: 'Concluded the UAE–Belém Work Programme by adopting 59 voluntary adaptation indicators at COP30. At COP31 Antalya, Parties established a methodology task force to operationalize indicator reporting without creating punitive burdens.', mcfLinkage: 'Standardizes impact metrics for GCF and Adaptation Fund NAP financing.' },
+      { id: 'd6', title: 'Baku Adaptation Road Map & High-Level Dialogue', cop: 'COP29 Baku', theme: 'Adaptation & GGA', status: 'Active', timeline: 'Launched COP29 (2024), advanced COP30–COP31', context: 'Accelerates implementation of the UAE Framework for Global Climate Resilience and bridges the adaptation ambition and implementation gap through ministerial dialogues.', mcfLinkage: 'Coordinates NAP financing pipelines across GCF RPSP, Adaptation Fund, and LDCF.' },
+      { id: 'd7', title: 'Call to Triple Adaptation Finance by 2035 & LDC NAP Platform', cop: 'COP30 Belém', theme: 'Adaptation & GGA', status: 'Deferred/Deadlocked', timeline: 'COP30 Mutirão → Baseline Dispute at COP31', context: 'COP30 Mutirão called for tripling adaptation finance by 2035; COP31 created the LDC Platform for NAP Implementation, though operationalizing the 3x baseline hit a deadlock over the reference year.', mcfLinkage: 'Reinforces GCF’s 50:50 grant-equivalent adaptation parity (60.14% grant-eq per 15th Report).' },
+      { id: 'd8', title: 'UAE Just Transition Work Programme (JTWP)', cop: 'COP28 Dubai', theme: 'Just Transition & Trade', status: 'Active', timeline: 'COP28–COP31 (Extended through CMA11)', context: 'Runs 2 global dialogues per year plus an annual ministerial roundtable addressing workforce reskilling, social protection, and equitable economic diversification.', mcfLinkage: 'Guides social safeguards and JETP/Country Platform financing via GCF and CIF ACT.' },
+      { id: 'd9', title: 'Belém Mechanism for Just Global Transition (JTM)', cop: 'COP31 Antalya', theme: 'Just Transition & Trade', status: 'Launched', timeline: 'COP30 Framework → COP31 Phased Path → Adoption COP32', context: 'Agreed at COP30 Belém; COP31 Antalya secured a phased operationalization path with institutional modalities drafted at Bonn SB66 (2027) for formal adoption at COP32.', mcfLinkage: 'Will interface with GCF, CIF, and MDBs to channel concessional transition finance.' },
+      { id: 'd10', title: 'Mitigation Work Programme (MWP)', cop: 'COP28 Dubai', theme: 'Mitigation & GST', status: 'Deferred/Deadlocked', timeline: '2023–2026 (Post-2026 mandate deferred to SB66)', context: 'Convenes 2 global dialogues/year and investment-focused events to scale pre-2030 mitigation ambition. Post-2026 extension was deferred at COP31 Antalya.', mcfLinkage: 'Investment-focused events match bankable NDC pipelines with GCF and MDBs.' },
+      { id: 'd11', title: 'New Collective Quantified Goal (NCQG / Baku Finance Goal)', cop: 'COP29 Baku', theme: 'Finance & Art 2.1(c)', status: 'Active', timeline: 'Adopted COP29 (2024) → 2035 Target', context: 'Replaced the $100B goal with a $300B/yr core goal by 2035 (developed countries taking the lead) and a $1.3T/yr outer layer from all sources, plus a call to triple UNFCCC fund outflows by 2030 vs 2022.', mcfLinkage: 'Directly mandates 3x annual outflows by 2030 for GCF, GEF, AF, and FRLD.' },
+      { id: 'd12', title: 'Baku to Belém Roadmap to $1.3 Trillion', cop: 'COP29 Baku', theme: 'Finance & Art 2.1(c)', status: 'Active', timeline: 'Launched COP29 → Recognized COP30 Mutirão', context: 'Presidency roadmap charting pathways to $1.3T/yr by 2035 via MDB capital adequacy reform, SDR rechannelling, blended finance, debt swaps, and sovereign de-risking.', mcfLinkage: 'Positions MCFs as catalytic first-loss anchors inside $1.3T country platforms.' },
+      { id: 'd13', title: 'Veredas Dialogue on Article 2.1(c) (ex-Sharm el-Sheikh)', cop: 'COP30 Belém', theme: 'Finance & Art 2.1(c)', status: 'Active', timeline: '2023–2025 (Sharm) → Transitioned to Veredas COP30', context: 'Structured dialogue advancing alignment of global financial flows with low-emission, resilient pathways without diluting Art. 9 public finance duties.', mcfLinkage: 'Connects central banks, finance ministries, and MCFs on green taxonomies.' },
+      { id: 'd14', title: 'Work Programme on Climate Finance (CFWP) under Article 9', cop: 'COP30 Belém', theme: 'Finance & Art 2.1(c)', status: 'Launched', timeline: 'Launched COP30 Mutirão → Formalized COP31 (2027–28)', context: 'Standalone work programme scrutinizing public grant-equivalent finance provision under Article 9.1 vs. broader mobilization.', mcfLinkage: 'Directly informs replenishment cycles and grant ratios of GCF, GEF, AF, and FRLD.' },
+      { id: 'd15', title: 'Mutirão Decision: Global Implementation Accelerator (GIA) & Belém Mission for 1.5°C', cop: 'COP30 Belém', theme: 'Mitigation & GST', status: 'Active', timeline: 'Adopted COP30 Belém (56 consensus decisions)', context: 'Brazil’s flagship COP30 package launching the GIA and Belém Mission for 1.5°C to close the post-2025 NDC 3.0 implementation gap.', mcfLinkage: 'Mobilizes GCF Readiness (RPSP) and MDB TA to turn NDC 3.0 into bankable projects.' },
+      { id: 'd16', title: 'Climate & Trade Dialogues / Unilateral Trade Measures (CBAM)', cop: 'COP30 Belém', theme: 'Just Transition & Trade', status: 'Deferred/Deadlocked', timeline: 'Launched COP30 → Contested at COP31', context: 'Addresses unilateral climate-related trade measures (notably EU CBAM). Remains a major geopolitical flashpoint between EU and EMDE exporters (AGN, Arab Group, LMDCs).', mcfLinkage: 'Drives demand for concessional industrial decarbonization finance via GCF and CIF.' },
+      { id: 'd17', title: 'Article 6 Carbon Market Finalization (6.2, 6.4 PACM, 6.8)', cop: 'COP29 Baku', theme: 'Loss & Damage & Art 6', status: 'Active', timeline: 'Finalized COP29 Baku (2024) → Operational 2025–26', context: 'Finalized Art. 6.2 ITMO authorization/registry rules, Art. 6.4 Paris Agreement Crediting Mechanism (PACM) standards, and Art. 6.8 Non-Market Approaches.', mcfLinkage: 'Art. 6.4 PACM channels a mandatory 5% Share of Proceeds to the Adaptation Fund.' },
+      { id: 'd18', title: 'Adaptation Fund Exclusive Transition to the Paris Agreement', cop: 'COP31 Antalya', theme: 'Governance & MCFs', status: 'Concluded', timeline: 'Historic Decision at COP31 Antalya (Nov 2026)', context: 'Ended dual Kyoto/Paris governance: the Adaptation Fund now exclusively serves the Paris Agreement, securing Art. 6.4 Share of Proceeds while keeping a developing-country Board majority.', mcfLinkage: 'Catalyzed the AF–GCF Scaling-Up Framework bridging NIE pilots into GCF programs.' },
+      { id: 'd19', title: 'Fund for Responding to Loss & Damage (FRLD) & 3rd WIM Review', cop: 'COP28 Dubai', theme: 'Loss & Damage & Art 6', status: 'Active', timeline: 'COP28 Operationalized → COP30 3rd WIM Review → Dec 2026 Approvals', context: 'Operationalized Day 1 of COP28 (World Bank interim trustee, Manila Secretariat); completed 3rd WIM Review at COP30 alongside Santiago Network technical assistance.', mcfLinkage: 'Completes the 5-fund MCF ecosystem with first project approvals in late 2026.' },
+      { id: 'd20', title: 'Belém Technology Implementation Programme (BTIP)', cop: 'COP30 Belém', theme: 'Governance & MCFs', status: 'Launched', timeline: 'Launched COP30 Belém (Nov 2025)', context: 'New implementation phase for the Technology Mechanism (TEC & CTCN) addressing clean-tech deployment, IP barriers, and national innovation systems.', mcfLinkage: 'Links CTCN technical assistance directly to GCF PPF and GEF technology windows.' },
+      { id: 'd21', title: 'Belém Gender Action Plan (GAP) & 10-Yr LWPG Extension', cop: 'COP30 Belém', theme: 'Governance & MCFs', status: 'Active', timeline: 'COP29 LWPG Extension → COP30 Belém GAP', context: 'Follows COP29’s 10-year extension of the Enhanced Lima Work Programme on Gender with an operational Belém Gender Action Plan.', mcfLinkage: 'Reinforces mandatory Gender Assessments and Action Plans in GCF/AF proposals.' },
+      { id: 'd22', title: 'Enhanced Transparency Framework (ETF) & BTR1 Milestone', cop: 'COP29 Baku', theme: 'Governance & MCFs', status: 'Active', timeline: 'Dec 31, 2024 BTR1 Deadline → 2025–26 TERs', context: 'Transitioned all Parties to common MPGs via Biennial Transparency Reports (BTR1) covering GHG inventories, NDC tracking, and finance support.', mcfLinkage: 'Supported by GEF CBIT and GCF Readiness capacity-building grants.' },
+      { id: 'd23', title: 'COP31 Antalya Pact Breakdown & COP Evolution Roundtable', cop: 'COP31 Antalya', theme: 'Governance & MCFs', status: 'Deferred/Deadlocked', timeline: 'Nov 2026 (Türkiye/Australia co-stewardship)', context: 'Presidency-led omnibus cover text ("Antalya Pact") broke down over fossil fuel transition language. In response, Parties launched the High-Level Roundtable on COP Evolution to reform consensus and Presidency workflows.', mcfLinkage: 'Despite cover-text failure, formal GCF Guidance (-/CP.31 & -/CMA.8) was adopted.' },
+      { id: 'd24', title: 'Voluntary Coalitions: Santa Marta Process & Fossil Fuel Transition Roadmaps', cop: 'COP31 Antalya', theme: 'Mitigation & GST', status: 'Launched', timeline: 'COP31 Antalya Action Agenda (Nov 2026)', context: 'Parallel to formal negotiations, high-ambition coalitions advanced the Santa Marta Process and Brazil’s voluntary fossil fuel transition roadmap alongside voluntary electrification and geothermal pledges.', mcfLinkage: 'Creates sovereign pipeline signals for GCF, CIF, and MDB Country Platforms.' }
+    ];
+
+    // =========================================================================
+    // 3. 9 DEEP IMF-STYLE MODULES ACROSS 3 TRACKS (4 TABS EACH)
+    // =========================================================================
+    const TRACKS = [
+      {
+        id: 'track-1', number: 1, accent: 'indigo', photo: PHOTOS.track1,
+        title: 'UNFCCC COP Processes & Multilateral Architecture',
+        shortTitle: 'UNFCCC & MCF Architecture',
+        description: 'Treaty law from 1992 to Paris, the complete COP28–COP31 negotiation arc, and operational Complementarity & Coherence across the 5 MCFs.',
+        modules: [
+          {
+            id: 'm1-1', code: 'Module 1.1', duration: '20 min', competencyIdx: 0,
+            title: 'Foundations of the Climate Regime (1992–2023) & Legal Architecture',
+            summary: 'Institutional evolution from 1992 CBDR-RC and Kyoto top-down caps to the Paris Agreement’s bottom-up NDC/GST ratchet, ETF (Art. 13), Art. 9 vs. Art. 2.1(c), and governance bodies.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. Institutional History: Why the Regime Shifted from Top-Down to Bottom-Up</h3>
+                  <p>The global climate regime was born at the 1992 Rio Earth Summit with the adoption of the <strong>UNFCCC</strong>. Because early climate diplomacy viewed emissions primarily as a legacy of industrialized nations, Article 3.1 enshrined ${gPill('CBDR-RC', 'CBDR-RC')} through a strict binary firewall: <strong>Annex I</strong> (industrialized nations and economies in transition) vs. <strong>Non-Annex I</strong> (developing nations). Article 11 established the Financial Mechanism to channel grant and concessional resources from Annex II donors to developing Parties.</p>
+                  <p class="mt-3">The <strong>1997 Kyoto Protocol</strong> operationalized this binary logic through legally binding, top-down emission caps solely for Annex B developed countries, backed by market flexibility mechanisms—the Clean Development Mechanism (CDM) and Joint Implementation (JI). Notably, Kyoto innovated an autonomous climate finance levy: a <strong>2% Share of Proceeds</strong> on CDM credits to fund the Adaptation Fund. However, Kyoto’s architecture proved geopolitically brittle: the U.S. never ratified it, Canada withdrew, and rapidly industrializing Non-Annex I economies had no binding commitments, leaving Kyoto covering less than 15% of global emissions by its second commitment period.</p>
+                  <p class="mt-3">The <strong>2015 Paris Agreement</strong> resolved this impasse via a hybrid legal architecture: <em>universal participation</em> with <em>bottom-up Nationally Determined Contributions (NDCs)</em>. Rather than enforcing legally binding emission targets (which risked non-ratification), Paris makes <strong>procedural obligations</strong> legally binding—every Party must submit successive, increasingly ambitious NDCs every 5 years (the <em>ratchet mechanism</em>), report transparently under the ${gPill('ETF', 'Enhanced Transparency Framework (Art. 13)')}, and participate in the collective 5-year <strong>Global Stocktake (Art. 14)</strong>.</p>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. Core Finance Fault Line: Article 9 vs. Article 2.1(c)</h3>
+                  <p>Understanding modern COP finance battles requires distinguishing two treaty articles that represent fundamentally different theories of climate finance. <strong>Article 9</strong> codifies the traditional public-finance obligation: developed countries <em>shall provide</em> financial resources (Art. 9.1) and take the lead in <em>mobilizing</em> finance (Art. 9.3), with biennial ex-ante communications (Art. 9.5). By contrast, ${gPill('Art21c', 'Article 2.1(c)')} is systemic: it calls for aligning <em>all</em> global public and private financial flows (central banks, sovereign wealth funds, capital markets, fiscal budgets) with low-emission, climate-resilient pathways.</p>
+                </div>
+
+                <!-- Custom SVG UNFCCC-MCF Governance Map -->
+                <div class="p-4 sm:p-6 rounded-2xl bg-slate-950 border border-white/10 overflow-x-auto">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-400 mb-3">Institutional Diagram • UNFCCC Governance &amp; Financial Mechanism Architecture</div>
+                  <svg viewBox="0 0 820 235" class="w-full min-w-[640px] h-auto" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans" text-anchor="middle">
+                    <rect x="235" y="10" width="350" height="44" rx="10" fill="rgba(99,102,241,0.22)" stroke="#6366f1" stroke-width="1.5"/>
+                    <text x="410" y="29" fill="#fff" font-size="12" font-weight="700">Supreme Bodies: COP (1992) • CMP (Kyoto) • CMA (Paris)</text>
+                    <text x="410" y="45" fill="#a5b4fc" font-size="9.5" font-family="JetBrains Mono">Consensus Decision-Making • Annual Guidance to Operating Entities</text>
+                    <line x1="410" y1="54" x2="410" y2="76" stroke="#6366f1" stroke-width="1.5"/>
+                    <line x1="150" y1="76" x2="670" y2="76" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="150" y1="76" x2="150" y2="96" stroke="#6366f1"/>
+                    <line x1="410" y1="76" x2="410" y2="96" stroke="#10b981"/>
+                    <line x1="670" y1="76" x2="670" y2="96" stroke="#f59e0b"/>
+                    <rect x="40" y="96" width="220" height="44" rx="8" fill="rgba(99,102,241,0.12)" stroke="#6366f1"/>
+                    <text x="150" y="115" fill="#fff" font-size="11" font-weight="700">Subsidiary Bodies</text>
+                    <text x="150" y="130" fill="#94a3b8" font-size="9">SBSTA (Science/Tech) &amp; SBI (Impl.)</text>
+                    <rect x="300" y="96" width="220" height="44" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10b981"/>
+                    <text x="410" y="115" fill="#fff" font-size="11" font-weight="700">Standing Committee on Finance</text>
+                    <text x="410" y="130" fill="#94a3b8" font-size="9">SCF Biennial Assessments (BA7) &amp; Guidance</text>
+                    <rect x="560" y="96" width="220" height="44" rx="8" fill="rgba(245,158,11,0.12)" stroke="#f59e0b"/>
+                    <text x="670" y="115" fill="#fff" font-size="11" font-weight="700">Constituted Bodies</text>
+                    <text x="670" y="130" fill="#94a3b8" font-size="9">AC, LEG, TEC, CTCN, WIM ExCom, PCCB</text>
+                    <line x1="410" y1="140" x2="410" y2="165" stroke="#10b981" stroke-width="1.5"/>
+                    <rect x="90" y="165" width="640" height="54" rx="10" fill="rgba(15,23,42,0.9)" stroke="#10b981" stroke-width="1.2"/>
+                    <text x="410" y="186" fill="#34d399" font-size="11.5" font-weight="700">UNFCCC Financial Mechanism &amp; Multilateral Climate Funds</text>
+                    <text x="410" y="205" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">GCF (Operating) • GEF + LDCF/SCCF (Operating) • FRLD (Operating) • AF (Excl. Paris) • CIF (MDB-only)</text>
+                  </svg>
+                </div>
+
+                <!-- Deep-Dive Accordion -->
+                <details class="rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 p-4">
+                  <summary class="flex items-center justify-between font-semibold text-slate-900 dark:text-white text-sm">
+                    <span>Deep-Dive: How Consensus Voting &amp; Negotiation Blocs Shape COP Outcomes</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 acc-chevron transition-transform text-indigo-500"></i>
+                  </summary>
+                  <div class="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 text-xs sm:text-sm space-y-2">
+                    <p>Because the UNFCCC never formally adopted Rule 42 (voting rules), all COP/CMA decisions require <strong>consensus</strong>—meaning the absence of formal, sustained objection. This grants every single Party an implicit veto, making negotiations heavily coalition-driven: <strong>G77+China</strong> (134 developing nations, often splitting internally into <strong>AOSIS</strong>, <strong>LDCs</strong>, <strong>African Group</strong>, <strong>AILAC</strong>, and <strong>LMDCs/Arab Group</strong>) versus the <strong>Umbrella Group</strong> (US, Australia, Japan, Canada), the <strong>EU-27</strong>, and the <strong>Environmental Integrity Group (EIG)</strong>.</p>
+                  </div>
+                </details>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-indigo-500 font-semibold mb-1">Worked Institutional Example</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">Tracing a COP Decision into Country-Level Finance</h4>
+                  <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm">
+                    <li><strong>CMA Decision:</strong> CMA adopts guidance requesting the GCF to enhance direct access for NAP implementation in LDCs.</li>
+                    <li><strong>SCF Synthesis:</strong> The Standing Committee on Finance compiles draft guidance from all Parties ahead of the COP.</li>
+                    <li><strong>GCF Board Translation:</strong> The 24-member GCF Board (12 developed, 12 developing) translates CMA guidance into operational policy (e.g., revising the Readiness Strategy 2024–2027 to allocate up to $7M/country).</li>
+                    <li><strong>NDA Execution:</strong> The host country’s National Designated Authority (NDA) submits a Readiness grant request with a Direct Access Entity (DAE) to build its NAP pipeline.</li>
+                  </ol>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>The "Art. 2.1(c) Substitution" Trap:</strong> In COP negotiations, developed countries frequently emphasize Art. 2.1(c) (aligning trillions of private/domestic flows) while developing countries warn that using Art. 2.1(c) to dilute Art. 9.1 public grant obligations shifts the burden of decarbonization onto debt-distressed sovereigns. Effective negotiators frame Art. 9 public concessionality as the <em>catalytic lever</em> that unlocks Art. 2.1(c) alignment.</p>
+                </div>
+              </div>
+            `,
+            labType: 'treaty-matrix',
+            quiz: [
+              { q: 'Under the Paris Agreement, what is legally binding regarding Nationally Determined Contributions (NDCs)?', options: ['Achieving the exact emission reduction percentage under WTO penalty.', 'The procedural obligations to prepare, communicate, maintain, and report on successive NDCs.', 'Only Annex I countries must submit NDCs.', 'NDCs are drafted by the UNFCCC Secretariat.'], correct: 1, explanation: 'Paris uses a hybrid legal model: procedural duties (5-year NDCs, Art. 13 BTRs) are legally binding, while substantive achievement is an obligation of conduct.' },
+              { q: 'Why did the UNFCCC never adopt formal majority voting (Rule 42)?', options: ['Parties could not agree on voting thresholds, leaving consensus (absence of formal objection) as the de facto rule.', 'The UN Charter forbids voting.', 'Only the World Bank votes.', 'Consensus is faster than voting.'], correct: 0, explanation: 'Unresolved disagreement over Rule 42 in 1995 left consensus as the operating rule for all COP/CMA decisions.' },
+              { q: 'What is the core tension between Article 9.1 and Article 2.1(c) of the Paris Agreement?', options: ['Art. 9.1 covers forests while Art. 2.1(c) covers oceans.', 'Art. 9.1 mandates public finance provision by developed countries, whereas Art. 2.1(c) covers aligning all global public/private financial flows.', 'They are identical articles.', 'Art. 2.1(c) only applies to the IMF.'], correct: 1, explanation: 'Developing countries guard Art. 9.1 public grant obligations against being diluted by broader Art. 2.1(c) private-flow alignment.' }
+            ]
+          },
+          {
+            id: 'm1-2', code: 'Module 1.2', duration: '24 min', competencyIdx: 0,
+            title: 'The 2023–2026 Acceleration Era (COP28 → COP29 → COP30 → COP31)',
+            summary: 'Exhaustive narrative of COP28 Dubai, COP29 Baku (NCQG & Art. 6), COP30 Belém (56 consensus decisions, Mutirão, 59 Indicators), and COP31 Antalya (Antalya Pact breakdown & operational wins) + embedded 24-item tracker.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p>Between December 2023 and November 2026, the UNFCCC transitioned from rulebook drafting into an intense, geopolitically contested era of <strong>implementation, finance scaling, and trade friction</strong>. Below is the complete four-COP narrative, followed by the interactive 24-item Process &amp; Dialogue Tracker.</p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="p-5 rounded-2xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 font-semibold">COP28 DUBAI • DEC 2023</span>
+                    <h4 class="font-editorial text-xl text-slate-900 dark:text-white mt-2">UAE Consensus &amp; FRLD Operationalization</h4>
+                    <p class="text-xs mt-1.5">Delivered the <strong>First Global Stocktake (1/CMA.5)</strong>—calling for "transitioning away from fossil fuels in energy systems," tripling renewables, and doubling efficiency by 2030. Operationalized the <strong>Fund for Responding to Loss and Damage (FRLD)</strong> on Day 1, adopted the <strong>UAE Framework for Global Climate Resilience (GGA)</strong>, and launched the <strong>UAE Just Transition Work Programme (JTWP)</strong>.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 font-semibold">COP29 BAKU • NOV 2024</span>
+                    <h4 class="font-editorial text-xl text-slate-900 dark:text-white mt-2">NCQG ($300B/$1.3T) &amp; Article 6 Rules</h4>
+                    <p class="text-xs mt-1.5">Adopted the <strong>New Collective Quantified Goal (NCQG)</strong>: $300B/yr core goal by 2035 and a $1.3T/yr outer layer via the <strong>Baku-to-Belém Roadmap</strong>, plus a mandate to triple UNFCCC fund outflows by 2030. Finalized <strong>Article 6.2 &amp; 6.4</strong> carbon market rules, launched the <strong>Baku Adaptation Road Map</strong>, and marked the <strong>BTR1</strong> transparency milestone.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-semibold">COP30 BELÉM • NOV 2025</span>
+                    <h4 class="font-editorial text-xl text-slate-900 dark:text-white mt-2">56 Consensus Decisions &amp; Mutirão Package</h4>
+                    <p class="text-xs mt-1.5">Adopted 56 consensus decisions anchored by the <strong>Mutirão Decision</strong> (Global Implementation Accelerator, Belém Mission for 1.5°C, call to triple adaptation finance by 2035, <strong>Work Programme on Climate Finance</strong> under Art. 9, and Climate &amp; Trade dialogues). Launched the <strong>Veredas Dialogue</strong> on Art. 2.1(c), adopted <strong>59 voluntary Belém Adaptation Indicators</strong>, agreed the <strong>Belém Mechanism for Just Global Transition</strong>, <strong>BTIP</strong>, <strong>Belém GAP</strong>, and completed the 3rd WIM Review.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold">COP31 ANTALYA • NOV 2026</span>
+                    <h4 class="font-editorial text-xl text-slate-900 dark:text-white mt-2">Antalya Pact Breakdown &amp; Structural Wins</h4>
+                    <p class="text-xs mt-1.5">Under Türkiye/Australia co-stewardship, the Presidency-led cover decision (<strong>"Antalya Pact"</strong>) broke down over fossil fuel transition language. Yet Parties adopted major structural decisions: <strong>Adaptation Fund exclusive transition</strong> to the Paris Agreement, phased path for the <strong>Just Transition Mechanism</strong> (adoption targeted COP32), methodology task force for the <strong>59 Belém Indicators</strong>, launch of <strong>GST2</strong> (concluding COP33 in 2028), <strong>COP Evolution</strong> roundtable, and voluntary coalitions (Santa Marta Process, Brazil’s voluntary fossil fuel roadmap).</p>
+                  </div>
+                </div>
+
+                <!-- Embedded Tracker Trigger -->
+                <div class="p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono text-[10px] text-emerald-400 uppercase">Interactive Matrix Ready</div>
+                    <div class="text-sm font-semibold">Explore all 24 UNFCCC 2023–2026 Processes, Dialogues &amp; MCF Linkages</div>
+                  </div>
+                  <button onclick="navigateTo('tracker')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold cursor-pointer">Open Full 24-Item Tracker &rarr;</button>
+                </div>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-indigo-500 font-semibold mb-1">Worked Negotiation Case</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">Why COP31 Delivered Structural Wins Despite Cover-Text Failure</h4>
+                  <p class="text-xs sm:text-sm">In UNFCCC diplomacy, an omnibus "cover decision" (like the Dubai Consensus or Belém Mutirão) is politically high-profile but legally optional. When the <strong>Antalya Pact</strong> collapsed over fossil fuel phase-out language, the underlying <em>agenda-item decisions</em>—which had already reached technical consensus in contact groups—were still gavelled through. Thus, COP31 legally secured the Adaptation Fund’s exclusive Paris transition, launched GST2, and operationalized the 59 Belém Indicators even without a cover text.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>The $300B vs. $1.3T Accounting Ambiguity:</strong> Under the COP29 NCQG, the $300B/yr core goal includes bilateral public finance, MDB outflows attributed to developed countries, and mobilized private finance. Developing countries continue to push inside the <strong>CFWP (Article 9)</strong> for strict grant-equivalent accounting so non-concessional loans do not inflate reported delivery.</p>
+                </div>
+              </div>
+            `,
+            labType: 'embedded-tracker',
+            quiz: [
+              { q: 'What caused the breakdown of the Presidency-led "Antalya Pact" cover decision at COP31 (Nov 2026)?', options: ['Disagreement over the venue', 'Impasse over fossil fuel transition language', 'Withdrawal of the UNFCCC Secretariat', 'Lack of attendance'], correct: 1, explanation: 'The omnibus Antalya Pact cover text collapsed over fossil fuel transition language, though key agenda-item decisions were still adopted.' },
+              { q: 'How many voluntary adaptation indicators were adopted at COP30 Belém and given a methodology task force at COP31?', options: ['12 indicators', '59 indicators', '100 indicators', '7 indicators'], correct: 1, explanation: 'COP30 adopted 59 voluntary Belém Adaptation Indicators concluding the UAE–Belém Work Programme.' },
+              { q: 'When is the Second Global Stocktake (GST2), launched at COP31 Antalya, scheduled to conclude?', options: ['COP32 (2027)', 'COP33 (2028)', 'COP35 (2030)', '2035'], correct: 1, explanation: 'GST2 runs from 2026 to 2028, concluding at COP33.' }
+            ]
+          },
+          {
+            id: 'm1-3', code: 'Module 1.3', duration: '18 min', competencyIdx: 1,
+            title: 'Multilateral Climate Funds (MCFs), C&C & Country Platforms',
+            summary: 'Why climate finance is fragmented across GCF, GEF, AF, CIF, and FRLD; the 2026 MCF Annual Work Programme; AF–GCF & GEF–GCF scale-ups; GCF Regional Offices; and Country Platforms.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. Why Climate Finance Is Fragmented Across 5 MCFs</h3>
+                  <p>Rather than creating a single monolithic bank, international diplomacy created specialized funds at different historical junctures: the <strong>GEF</strong> (1991, multi-convention grants across climate, biodiversity, and land), the <strong>Adaptation Fund</strong> (2001/2007, pioneering Direct Access for concrete adaptation), the <strong>CIF</strong> (2008, MDB-only programmatic scale), the <strong>GCF</strong> (2010, the flagship balanced mitigation/adaptation fund with full financial instruments), and the <strong>FRLD</strong> (2023, addressing residual Loss &amp; Damage beyond adaptation). While specialization matches distinct needs, it created high transaction costs for EMDEs navigating five separate accreditation, fiduciary, and reporting regimes.</p>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. Complementarity &amp; Coherence (C&amp;C) and 2026 Operational Reforms</h3>
+                  <p>To meet the COP29 mandate to triple UNFCCC fund outflows by 2030, the MCFs launched the <strong>2026 MCF Annual Work Programme</strong> alongside the <strong>MDB–MCF Joint High-Level Dialogue</strong>. Key operational breakthroughs include the <strong>AF–GCF Scaling-Up Framework</strong> (fast-tracking proven $5–10M Adaptation Fund NIE projects into $50–250M GCF programs), <strong>GEF–GCF scale-up pilots</strong>, and GCF’s decentralization into <strong>Regional Directorates and 5 new Regional Offices</strong> to sit closer to NDAs and Country Platforms (such as JETPs and GCF Country Platforms).</p>
+                </div>
+
+                <details class="rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 p-4">
+                  <summary class="flex items-center justify-between font-semibold text-slate-900 dark:text-white text-sm">
+                    <span>Deep-Dive: How Country Platforms Sequence MCFs, MDBs, and Private Capital</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 acc-chevron transition-transform text-indigo-500"></i>
+                  </summary>
+                  <div class="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 text-xs sm:text-sm">
+                    A Country Platform is a sovereign-led investment vehicle (e.g., South Africa/Indonesia/Vietnam JETPs or Egypt’s NWFE) that pools policy reform, concessional MCF grants/first-loss equity, MDB senior loans, and private capital into one unified pipeline—eliminating donor-by-donor fragmentation.
+                  </div>
+                </details>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-indigo-500 font-semibold mb-1">Worked Institutional Sequencing Example</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">Sequencing GEF → AF → GCF → MDBs in a Coastal EMDE</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+                    <li><strong>Stage 1 (GEF CBIT &amp; GCF RPSP):</strong> $3M in pure grants builds the country’s GHG inventory, NAP, and accredits a National Development Bank as a DAE.</li>
+                    <li><strong>Stage 2 (Adaptation Fund NIE Pilot):</strong> $10M grant tests mangrove restoration + parametric coastal insurance across 3 municipalities.</li>
+                    <li><strong>Stage 3 (AF–GCF Scaling-Up Framework):</strong> Proven pilot scales into a $120M GCF + MDB blended coastal resilience program without repeating baseline climate rationale reviews.</li>
+                    <li><strong>Stage 4 (FRLD Backstop):</strong> Provides rapid-disbursement grants if a Category 5 cyclone exceeds adaptation thresholds.</li>
+                  </ul>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>Country Platform Ownership Risk:</strong> Early JETPs struggled when donor pledges were heavily skewed toward commercial-rate loans rather than concessional grants, raising sovereign debt concerns. Successful 2026 Country Platforms anchor policy reforms with high-grant MCF equity/guarantees first.</p>
+                </div>
+              </div>
+            `,
+            labType: 'mcf-matcher',
+            quiz: [
+              { q: 'What is the primary operational purpose of the AF–GCF Scaling-Up Framework?', options: ['To merge the two secretariats', 'To fast-track proven Adaptation Fund NIE projects into larger GCF programs', 'To eliminate GCF mitigation funding', 'To replace NDA No-Objection Letters'], correct: 1, explanation: 'It bridges smaller $5–10M AF pilots into $50–250M GCF programs with streamlined review.' },
+              { q: 'Which multilateral climate fund channels resources strictly through accredited MDBs outside the UNFCCC Financial Mechanism?', options: ['GCF', 'CIF', 'Adaptation Fund', 'FRLD'], correct: 1, explanation: 'The Climate Investment Funds (CIF) operate outside the formal UNFCCC Financial Mechanism strictly via 6 MDBs.' },
+              { q: 'Why did the GCF establish Regional Directorates and 5 new Regional Offices?', options: ['To reduce headquarters rent', 'To decentralize operations closer to NDAs, DAEs, and Country Platforms to accelerate disbursement', 'To stop working with IAEs', 'To manage EU CBAM'], correct: 1, explanation: 'Regional presence lowers transaction friction and accelerates pipeline origination with NDAs and DAEs.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'track-2', number: 2, accent: 'emerald', photo: PHOTOS.track2,
+        title: 'Climate Finance — Technical & Operational Architecture',
+        shortTitle: 'Climate Finance & Cycle',
+        description: 'Incremental cost accounting, blended finance capital stacks, GCF Readiness/PPF & PSAA accreditation, and the end-to-end project cycle.',
+        modules: [
+          {
+            id: 'm2-1', code: 'Module 2.1', duration: '22 min', competencyIdx: 2,
+            title: 'Climate Finance Foundations, Additionality & Blended Finance Structuring',
+            summary: 'Incremental vs. total cost accounting (SCF BA7), EMDE private-capital market failures, minimum concessionality, and a worked $200M Solar + Battery capital stack waterfall.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. Why Climate Finance Is Distinct from Traditional ODA</h3>
+                  <p>Traditional Official Development Assistance (ODA) finances baseline poverty reduction, health, and infrastructure. Climate finance, by contrast, is anchored in <strong>climate rationale and attribution</strong>: every dollar must demonstrably reduce GHG emissions or build resilience to scientifically projected climate hazards. As documented in the <strong>SCF Seventh Biennial Assessment (BA7)</strong>—which tracked global climate finance averaging <strong>$1.9 trillion/year in 2023–2024</strong>—a foundational accounting distinction separates ${gPill('IncrementalCost', 'Incremental Cost vs. Total Cost')}. For example, if a country builds a $100M road and spends an extra $18M on flood-resilient drainage and heat-resistant asphalt, incremental-cost accounting counts $18M as climate finance, whereas total-cost accounting (used when the entire asset is climate-dedicated, like a wind farm) counts $100M.</p>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. Five Market Failures Blocking Private Capital in EMDEs</h3>
+                  <p>Institutional investors manage over $100 trillion globally, yet EMDEs (excluding China) capture a tiny fraction of private climate investment due to five structural market failures:</p>
+                  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                    <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10"><div class="font-semibold text-slate-900 dark:text-white text-xs">1. FX Mismatch Risk</div><p class="text-[11px] mt-1">Capex is financed in USD/EUR while utility PPA revenues are in depreciating local currencies; long-term commercial hedges are unavailable or prohibitively expensive.</p></div>
+                    <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10"><div class="font-semibold text-slate-900 dark:text-white text-xs">2. Sovereign Credit Ceilings</div><p class="text-[11px] mt-1">Sub-investment-grade sovereign ratings cap corporate/project ratings, triggering punitive Basel III / Solvency II capital charges for banks and insurers.</p></div>
+                    <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10"><div class="font-semibold text-slate-900 dark:text-white text-xs">3. Off-Taker &amp; Regulatory Risk</div><p class="text-[11px] mt-1">Financially distressed state utilities may delay PPA payments or retroactively renegotiate tariffs.</p></div>
+                    <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10"><div class="font-semibold text-slate-900 dark:text-white text-xs">4. First-Mover Tech Risk</div><p class="text-[11px] mt-1">Battery storage, green hydrogen, and grid-forming inverters lack local operating track records, inflating risk premia.</p></div>
+                    <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10"><div class="font-semibold text-slate-900 dark:text-white text-xs">5. Ticket Size &amp; Illiquidity</div><p class="text-[11px] mt-1">Adaptation and distributed energy deals are too small ($5–20M) for global asset managers without aggregation/securitization.</p></div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">3. How Blended Finance Solves Risk-Return Asymmetry</h3>
+                  <p>Blended finance deploys concessional public capital (GCF, CIF, donor trust funds) in subordinate positions—<strong>First-Loss Junior Equity</strong>, <strong>Mezzanine Debt</strong>, <strong>Partial Risk/Credit Guarantees (PRGs/PCGs)</strong>, <strong>FX Hedging Facilities (e.g., TCX)</strong>, and <strong>Results-Based Grants</strong>—to absorb tail risks and lift senior tranches to commercial bankability. Crucially, every deal must obey ${gPill('MinConcessionality', 'Minimum Concessionality')} so public money crowds <em>in</em>—never crowds out—commercial lenders.</p>
+                </div>
+
+                <details class="rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 p-4">
+                  <summary class="flex items-center justify-between font-semibold text-slate-900 dark:text-white text-sm">
+                    <span>Deep-Dive: Financial vs. Developmental Additionality</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 acc-chevron transition-transform text-emerald-500"></i>
+                  </summary>
+                  <div class="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 text-xs sm:text-sm">
+                    <strong>Financial Additionality</strong> proves the transaction would not close on commercial terms alone (e.g., tenor too short, WACC too high). <strong>Developmental/Climate Additionality</strong> proves the public intervention upgrades ESG standards, gender inclusion, or technology demonstration beyond what private sponsors would do alone.
+                  </div>
+                </details>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-3">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-500 font-semibold">Worked Numerical Example • $200M EMDE Utility-Scale Solar + Battery</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white">Capital Stack Waterfall: Cutting WACC from 13.5% to 7.8%</h4>
+                  <p class="text-xs sm:text-sm"><strong>Baseline (Unblended):</strong> Commercial debt requires 11.5% (70% of stack) and sponsor equity requires 18.2% (30% of stack) &rArr; <strong>WACC = 13.5%</strong>. At this cost of capital, the required PPA tariff is $0.089/kWh—unaffordable for the state utility, and ${gPill('DSCR', 'DSCR')} falls to 1.05x (unbankable).</p>
+                  <div class="eq-box">Blended Stack ($200M):
+• GCF First-Loss Junior Equity: $30M (15%) @ 2.0% target return
+• Commercial Sponsor Equity:    $30M (15%) @ 14.0% (de-risked by first-loss cushion)
+• MDB / GCF Concessional Debt:  $40M (20%) @ 3.5% (18-yr tenor)
+• Commercial Senior Debt:      $100M (50%) @ 8.5% (backed by MIGA/PRG guarantee)
+
+Blended WACC = (0.15×2.0) + (0.15×14.0) + (0.20×3.5) + (0.50×8.5) = 0.30 + 2.10 + 0.70 + 4.25 = 7.35% (+0.45% PRG fee = 7.80%)
+Private Mobilization Ratio = ($30M Comm. Eq + $100M Comm. Debt) / $30M GCF First-Loss = 4.33x</div>
+                  <p class="text-xs sm:text-sm"><strong>Result:</strong> WACC drops by <strong>570 bps</strong> (13.5% &rarr; 7.8%), DSCR rises from 1.05x to <strong>1.38x</strong> (passing commercial credit committees), and the PPA tariff drops to $0.056/kWh.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>The "Mobilization Ratio" Trap:</strong> High private mobilization ratios (e.g., 10x) are easy to achieve in middle-income solar markets but nearly impossible in LDC coastal adaptation. Evaluating adaptation projects on private leverage ratios misallocates concessional grants away from the most vulnerable nations.</p>
+                </div>
+              </div>
+            `,
+            labType: 'blended-sim',
+            quiz: [
+              { q: 'According to the SCF BA7, what was the average annual global climate finance flow in 2023–2024?', options: ['$300 billion/yr', '$1.9 trillion/yr', '$100 billion/yr', '$5.5 trillion/yr'], correct: 1, explanation: 'SCF BA7 tracked global climate finance averaging $1.9 trillion/year in 2023–2024.' },
+              { q: 'In the worked $200M Solar + Battery example, how did the blended capital stack achieve bankability?', options: ['By eliminating commercial lenders', 'By layering GCF first-loss equity, concessional debt, and a PRG to cut WACC from 13.5% to 7.8% and lift DSCR to 1.38x', 'By raising the utility tariff to $0.15/kWh', 'By removing FX hedging'], correct: 1, explanation: 'Subordinating concessional capital absorbs tail risk, lowering blended WACC and lifting DSCR above commercial thresholds.' },
+              { q: 'What is the core requirement of Minimum Concessionality?', options: ['Use 100% grants', 'Deploy the smallest subsidy strictly needed to achieve bankability without distorting markets', 'Charge commercial interest rates on grants', 'Avoid private sector co-financing'], correct: 1, explanation: 'Minimum concessionality prevents over-subsidization and crowding out of commercial capital.' }
+            ]
+          },
+          {
+            id: 'm2-2', code: 'Module 2.2', duration: '20 min', competencyIdx: 3,
+            title: 'Readiness, Project Preparation Facilities (PPFs) & Accreditation Architecture',
+            summary: 'Solving the "missing middle" of project preparation; GCF RPSP (146 adaptation planning grants across 122 countries), PPF, DAE vs. IAE Fit-for-Purpose tiers, EDA, and PSAA.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. The "Missing Middle": Why Bankable Pipelines Fail Early</h3>
+                  <p>A pervasive paradox in climate finance is that billions in concessional capital sit undisbursed while EMDEs struggle to get projects approved. The bottleneck is the <strong>"missing middle"</strong>: transforming a high-level NDC target into an investment-grade proposal requires $500K–$2M in upfront, high-risk pre-investment spending—hydrological modeling, Environmental &amp; Social Impact Assessments (ESIA), gender action plans, legal structuring, and financial modeling—which cash-strapped ministries and national banks cannot finance off their own balance sheets.</p>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. GCF Readiness (RPSP) &amp; Project Preparation Facility (PPF)</h3>
+                  <p>The GCF addresses this through two upstream grant windows. First, the <strong>Readiness and Preparatory Support Programme (RPSP)</strong> strengthens National Designated Authorities (NDAs), builds Country Programmes, supports DAE accreditation, and finances National Adaptation Plans (NAPs)—having approved <strong>146 adaptation planning grants across 122 countries</strong> per the 15th GCF Report to the COP. Second, the <strong>Project Preparation Facility (PPF)</strong> provides up to <strong>$1.5M per project</strong> (prioritizing DAEs) specifically to bridge a Concept Note to a full Funding Proposal by financing feasibility studies, ESIA, and financial structuring.</p>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">3. Accreditation Architecture: DAEs vs. IAEs, Fit-for-Purpose Tiers, EDA &amp; PSAA</h3>
+                  <p>Entities access GCF funds through two channels: <strong>International Access Entities (IAEs)</strong> (MDBs, UN agencies, global commercial banks) and <strong>Direct Access Entities (DAEs)</strong> (national/regional ministries, development banks, and NGOs nominated by the NDA). GCF uses a <strong>Fit-for-Purpose</strong> accreditation model matching an entity’s fiduciary and ESS capacity to project size—<strong>Micro (&le;$10M)</strong>, <strong>Small ($10M–$50M)</strong>, <strong>Medium ($50M–$250M)</strong>, and <strong>Large (&gt;$250M)</strong>—and ESS risk category (<strong>Cat A</strong> high/irreversible, <strong>Cat B</strong> moderate/site-specific, <strong>Cat C</strong> minimal). To devolve decision-making further, <strong>Enhanced Direct Access (EDA)</strong> allows DAEs to manage small-grant sub-projects locally. Finally, to break the 2–4 year institutional accreditation bottleneck, GCF introduced the ${gPill('PSAA', 'Project-Specific Assessment Approach (PSAA)')}.</p>
+                </div>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-3">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-500 font-semibold">Worked Institutional Comparison</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white">National Development Bank: Institutional DAE Accreditation vs. PSAA ($45M Cat B Adaptation Project)</h4>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse mt-2">
+                      <thead class="bg-slate-900 text-slate-200 font-mono">
+                        <tr><th class="p-2.5 rounded-tl-lg">Dimension</th><th class="p-2.5">Full Institutional DAE</th><th class="p-2.5 rounded-tr-lg">PSAA Fast-Track</th></tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200 dark:divide-white/10">
+                        <tr><td class="p-2.5 font-semibold">Timeline to First Approval</td><td class="p-2.5">24–42 months (Accreditation + FP)</td><td class="p-2.5 text-emerald-500 font-semibold">12–18 months (Concurrent review)</td></tr>
+                        <tr><td class="p-2.5 font-semibold">Tier Required</td><td class="p-2.5">Small Tier ($10M–$50M), Cat B</td><td class="p-2.5">Assessed strictly for this $45M Cat B deal</td></tr>
+                        <tr><td class="p-2.5 font-semibold">Future Pipeline</td><td class="p-2.5 text-emerald-500 font-semibold">5-yr renewable access for multiple FPs</td><td class="p-2.5">Single project only (must re-apply or upgrade)</td></tr>
+                        <tr><td class="p-2.5 font-semibold">Strategic Verdict</td><td class="p-2.5" colspan="2">Use <strong>PSAA</strong> if the bank has one urgent, high-impact flagship project; use <strong>Full DAE</strong> if it plans to anchor a multi-project Country Platform.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>The "Accredited but Idle" Paradox:</strong> Many DAEs spend years achieving GCF accreditation only to submit zero Funding Proposals because they lack PPF-funded feasibility studies or internal climate-science teams. Pairing accreditation with early PPF support is essential.</p>
+                </div>
+              </div>
+            `,
+            labType: 'accred-diag',
+            quiz: [
+              { q: 'According to the 15th GCF Report to the COP, how many adaptation planning grants has GCF Readiness (RPSP) approved?', options: ['25 grants', '146 adaptation planning grants across 122 countries', '500 grants', '10 grants'], correct: 1, explanation: 'GCF RPSP has approved 146 adaptation planning grants across 122 countries.' },
+              { q: 'Which GCF Fit-for-Purpose size tier covers a $45M project?', options: ['Micro (≤$10M)', 'Small ($10M–$50M)', 'Medium ($50M–$250M)', 'Large (>$250M)'], correct: 1, explanation: 'Projects between $10M and $50M fall under the Small size tier.' },
+              { q: 'How does the Project-Specific Assessment Approach (PSAA) accelerate climate finance access?', options: ['It removes fiduciary standards', 'It assesses a non-accredited entity concurrently with a single Funding Proposal', 'It waives NDA No-Objection Letters', 'It only applies to MDBs'], correct: 1, explanation: 'PSAA evaluates entity capacity alongside a single project, bypassing the 2–4 year institutional accreditation queue.' }
+            ]
+          },
+          {
+            id: 'm2-3', code: 'Module 2.3', duration: '20 min', competencyIdx: 3,
+            title: 'End-to-End Climate Project Cycle, Investment Criteria & Portfolio Monitoring',
+            summary: 'Full GCF lifecycle from NDA NOL to FAA & IEU evaluations; the 6 Investment Criteria; USP-2 portfolio parity (60.14% grant-equivalent adaptation); and the 9-month review cycle reform.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. End-to-End Lifecycle &amp; The 9-Month Efficiency Reform</h3>
+                  <p>Per the <strong>15th GCF Report to the COP</strong>, the GCF’s approved portfolio has reached <strong>$20.4 billion across 359 projects</strong> (<strong>$80.4 billion</strong> including co-financing), maintaining <strong>50.47% adaptation in nominal terms</strong> and <strong>60.14% in grant-equivalent terms</strong> under the Updated Strategic Plan (USP-2, 2024–2027). Historically, taking a proposal from submission to Board approval took 18–24 months; GCF’s recent operational reforms target a streamlined <strong>9-month review cycle</strong> from submission to Board decision.</p>
+                </div>
+
+                <!-- Custom SVG GCF Project Cycle Swimlane -->
+                <div class="p-4 sm:p-6 rounded-2xl bg-slate-950 border border-white/10 overflow-x-auto">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-3">Process Swimlane • GCF End-to-End Project Cycle (9-Month Target Review)</div>
+                  <svg viewBox="0 0 820 125" class="w-full min-w-[660px] h-auto" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans" text-anchor="middle">
+                    <rect x="10" y="22" width="115" height="76" rx="10" fill="rgba(16,185,129,0.15)" stroke="#10b981"/>
+                    <text x="67" y="44" fill="#34d399" font-size="9" font-family="JetBrains Mono">1. ORIGINATION</text>
+                    <text x="67" y="61" fill="#fff" font-size="11" font-weight="700">Country Prog.</text>
+                    <text x="67" y="77" fill="#94a3b8" font-size="9">&amp; NDA NOL</text>
+                    <path d="M125 60 L145 60" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="145" y="22" width="115" height="76" rx="10" fill="rgba(16,185,129,0.15)" stroke="#10b981"/>
+                    <text x="202" y="44" fill="#34d399" font-size="9" font-family="JetBrains Mono">2. CONCEPT</text>
+                    <text x="202" y="61" fill="#fff" font-size="11" font-weight="700">Concept Note</text>
+                    <text x="202" y="77" fill="#94a3b8" font-size="9">&amp; PPF ($1.5M)</text>
+                    <path d="M260 60 L280 60" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="280" y="22" width="115" height="76" rx="10" fill="rgba(99,102,241,0.18)" stroke="#6366f1"/>
+                    <text x="337" y="44" fill="#818cf8" font-size="9" font-family="JetBrains Mono">3. PROPOSAL</text>
+                    <text x="337" y="61" fill="#fff" font-size="11" font-weight="700">Full FP / SAP</text>
+                    <text x="337" y="77" fill="#94a3b8" font-size="9">Climate Rationale</text>
+                    <path d="M395 60 L415 60" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="415" y="22" width="115" height="76" rx="10" fill="rgba(245,158,11,0.18)" stroke="#f59e0b"/>
+                    <text x="472" y="44" fill="#fbbf24" font-size="9" font-family="JetBrains Mono">4. REVIEW</text>
+                    <text x="472" y="61" fill="#fff" font-size="11" font-weight="700">Sec. &amp; ITAP</text>
+                    <text x="472" y="77" fill="#94a3b8" font-size="9">6 Inv. Criteria</text>
+                    <path d="M530 60 L550 60" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="550" y="22" width="115" height="76" rx="10" fill="rgba(99,102,241,0.18)" stroke="#6366f1"/>
+                    <text x="607" y="44" fill="#818cf8" font-size="9" font-family="JetBrains Mono">5. APPROVAL</text>
+                    <text x="607" y="61" fill="#fff" font-size="11" font-weight="700">Board &amp; FAA</text>
+                    <text x="607" y="77" fill="#94a3b8" font-size="9">Legal Effective.</text>
+                    <path d="M665 60 L685 60" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="685" y="22" width="125" height="76" rx="10" fill="rgba(16,185,129,0.22)" stroke="#10b981"/>
+                    <text x="747" y="44" fill="#34d399" font-size="9" font-family="JetBrains Mono">6. DELIVERY</text>
+                    <text x="747" y="61" fill="#fff" font-size="11" font-weight="700">Disbursement</text>
+                    <text x="747" y="77" fill="#94a3b8" font-size="9">APRs, MTE &amp; IEU</text>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. The 6 GCF Investment Criteria</h3>
+                  <p>Every proposal is independently scored by ${gPill('ITAP', 'ITAP')} across six criteria: <strong>(1) Impact Potential</strong> (tCO₂eq abated or direct/indirect beneficiaries), <strong>(2) Paradigm Shift Potential</strong> (replicability, regulatory reform, market creation), <strong>(3) Sustainable Development Potential</strong> (economic, social, gender co-benefits), <strong>(4) Needs of the Recipient</strong> (climate vulnerability and lack of alternative finance), <strong>(5) Country Ownership</strong> (NDA NOL, alignment with NDC/NAP), and <strong>(6) Efficiency &amp; Effectiveness</strong> (cost per tCO₂eq, co-financing ratio, minimum concessionality).</p>
+                </div>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-500 font-semibold mb-1">Worked Timeline &amp; Conditionality Example</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">From Board Approval to First Disbursement (FAA Effectiveness)</h4>
+                  <p class="text-xs sm:text-sm">Even after the GCF Board approves a $60M proposal, cash does not flow until the <strong>Funded Activity Agreement (FAA)</strong> is executed (target &le;180 days) and all <em>Conditions Precedent to First Disbursement</em> are met—such as signed co-financing agreements, finalized ESIA disclosure (120 days prior for Cat A), and legal opinions. Once effective, the Accredited Entity submits Annual Performance Reports (APRs), undergoes Mid-Term/Final Evaluations, and is subject to Independent Evaluation Unit (IEU) reviews.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>The "Development-as-Usual" Rejection:</strong> ITAP routinely flags adaptation proposals that read like standard rural water or agriculture projects. To pass, the proposal must anchor its Theory of Change in <em>downscaled IPCC climate projections</em> proving that the intervention specifically addresses an incremental climate hazard.</p>
+                </div>
+              </div>
+            `,
+            labType: 'gcf-scorer',
+            quiz: [
+              { q: 'Per the 15th GCF Report to the COP, what is the GCF’s approved portfolio size (GCF funding / total with co-financing)?', options: ['$5B / $15B', '$20.4B across 359 projects / $80.4B with co-financing', '$100B / $300B', '$1.9T / $5T'], correct: 1, explanation: 'The 15th GCF Report documents $20.4B in GCF funding across 359 projects, mobilizing $80.4B with co-financing.' },
+              { q: 'What is the GCF’s adaptation share in grant-equivalent terms under USP-2 (per 15th Report)?', options: ['25%', '60.14% grant-equivalent (50.47% nominal)', '10%', '90%'], correct: 1, explanation: 'GCF maintains 50.47% adaptation in nominal terms and 60.14% in grant-equivalent terms.' },
+              { q: 'Which legal instrument must be executed after Board approval before GCF funds can be disbursed?', options: ['NDA NOL', 'Funded Activity Agreement (FAA)', 'BTR1', 'Paris Art. 6.2'], correct: 1, explanation: 'The Funded Activity Agreement (FAA) sets binding disbursement conditions and legal effectiveness.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'track-3', number: 3, accent: 'amber', photo: PHOTOS.track3,
+        title: 'Development Economics — Structured IMF-Style Lessons',
+        shortTitle: 'Development Economics',
+        description: 'Pigouvian carbon pricing & EU CBAM, Sovereign Debt Dynamics & IMF DIGNAD modeling, and HRV Growth Diagnostics for green industrial policy.',
+        modules: [
+          {
+            id: 'm3-1', code: 'Module 3.1', duration: '22 min', competencyIdx: 4,
+            title: 'Macro-Fiscal Carbon Pricing, Externalities & EU CBAM',
+            summary: 'Pigou vs. Coase, Weitzman’s (1974) Prices vs. Quantities slope geometry, Double Dividend revenue recycling, EU CBAM (2026) export incidence, and IMF C-PIMA.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. First-Principles Welfare Economics &amp; Weitzman (1974)</h3>
+                  <p>Greenhouse gas emissions represent the textbook global negative externality: private emitters face zero market price for the Marginal External Damage (MD) imposed on the climate. While Coasian bargaining fails due to billions of affected parties and prohibitive transaction costs, <strong>Pigouvian taxation</strong> internalizes the externality by setting a tax <span class="font-mono text-xs">t* = MD(E*)</span>.</p>
+                  <p class="mt-3">In a world of perfect certainty, a carbon tax and a cap-and-trade Emissions Trading System (ETS) are economically equivalent. Under abatement cost uncertainty, however, ${gPill('Weitzman', 'Weitzman (1974)')} proved that instrument choice depends on the relative slopes of the Marginal Abatement Cost (MAC) and Marginal Damage (MD) curves:</p>
+                  <div class="eq-box mt-2">Optimal Pigouvian Tax: t* = MD(E*) = MAC(E*)  |  Weitzman Rule: |MAC'| &gt; |MD'| &rArr; Prefer Carbon Tax (Price)</div>
+                  <p class="mt-2">Because CO<sub>2</sub> accumulates in the atmosphere over centuries (a <em>stock pollutant</em>), a small annual emission variance barely moves short-run MD (flat MD curve), whereas rigid short-run energy infrastructure makes MAC steep. Thus, a pure quantity cap risks violent price spikes, making carbon taxes—or an ETS with a price collar—welfare-superior.</p>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. Double Dividend, EU CBAM (2026) &amp; IMF C-PIMA</h3>
+                  <p>Carbon pricing generates substantial fiscal revenue (typically 1–2% of GDP). Under the <strong>Double Dividend hypothesis</strong>, recycling revenue to cut distortionary labor/corporate taxes or fund targeted cash transfers to the bottom 40% of households neutralizes regressivity while boosting efficiency. Meanwhile, the ${gPill('CBAM', 'EU CBAM')} (definitive phase active in 2026) forces EMDE exporters of steel, aluminum, cement, and fertilizers to pay <span class="font-mono text-xs">(EU_ETS − Domestic_Carbon_Price) × Embedded_CO2</span> at the EU border—creating a powerful fiscal incentive to enact domestic carbon pricing and pair it with <strong>IMF C-PIMA</strong> (Climate Public Investment Management Assessment) to green public budgets.</p>
+                </div>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-3">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">Worked Numerical Example • EMDE Steel Exporter under 2026 EU CBAM</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white">Domestic Revenue Retention vs. Border Tariff Leakage</h4>
+                  <div class="eq-box">Assumptions: 10 MtCO2 embedded in EU steel/cement exports; EU ETS = $85/tCO2
+• Scenario A (No Domestic Tax): EU collects $85 × 10M = $850M in CBAM tariffs. Domestic treasury gets $0.
+• Scenario B ($35/tCO2 Domestic Tax):
+  - Domestic Treasury retains: $35 × 10M = $350M/yr
+  - Remaining EU CBAM liability: ($85 − $35) × 10M = $500M/yr
+  - Revenue Recycling: 40% ($140M) to targeted household cash transfers (making net incidence progressive for Q1–Q2); 60% ($210M) to green EAF steel CapEx.</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-indigo-500 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>The "Fuel Subsidy" Political Economy Trap:</strong> Introducing a carbon tax without first communicating and delivering visible, front-loaded cash transfers to low-income households frequently triggers severe social unrest. IMF fiscal advice prioritizes <em>visible compensation first</em>, followed by gradual price escalation.</p>
+                </div>
+              </div>
+            `,
+            labType: 'cbam-sim',
+            quiz: [
+              { q: 'Under Weitzman (1974), why does a carbon tax generally outperform a pure quantity cap (ETS) for CO2 in the short run?', options: ['MD is steeper than MAC', 'MAC is steeper than MD, minimizing expected deadweight loss under cost uncertainty', 'Taxes require no legislation', 'ETS cannot price carbon'], correct: 1, explanation: 'Because CO2 is a stock pollutant, short-run MD is flat while MAC is steep—favoring price instruments.' },
+              { q: 'How does an EMDE exporter prevent fiscal revenue leakage under the 2026 EU CBAM?', options: ['Increase coal subsidies', 'Adopt an explicit domestic carbon price creditable under CBAM, keeping revenue at home', 'Halt all exports', 'Eliminate VAT'], correct: 1, explanation: 'EU CBAM deducts explicit domestic carbon prices, allowing exporters to retain fiscal rents domestically.' },
+              { q: 'What does IMF C-PIMA assess?', options: ['Commercial bank liquidity', 'Climate-aware Public Investment Management across planning, appraisal, budgeting, and risk', 'Stock market volatility', 'Central bank gold reserves'], correct: 1, explanation: 'C-PIMA evaluates institutional capacity to integrate climate into public infrastructure management.' }
+            ]
+          },
+          {
+            id: 'm3-2', code: 'Module 3.2', duration: '24 min', competencyIdx: 5,
+            title: 'Sovereign Debt Dynamics, Fiscal Space & IMF DIGNAD Model',
+            summary: 'The canonical IMF debt law of motion (r − g, pb, FX valuation, climate risk spreads), the 3-block IMF DIGNAD model, and a worked cyclone shock debt trajectory.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. The Canonical IMF Sovereign Debt Dynamics Equation</h3>
+                  <p>Every IMF Debt Sustainability Analysis (DSA) is governed by the intertemporal debt-to-GDP law of motion:</p>
+                  <div class="eq-box my-3">&Delta;d<sub>t</sub> = [(r<sub>t</sub> &minus; g<sub>t</sub>) / (1 + g<sub>t</sub>)] &middot; d<sub>t&minus;1</sub> &minus; pb<sub>t</sub> + sfa<sub>t</sub></div>
+                  <p>Here, <span class="font-mono text-xs">d<sub>t</sub></span> is Debt/GDP, <span class="font-mono text-xs">r<sub>t</sub></span> is the effective real interest rate, <span class="font-mono text-xs">g<sub>t</sub></span> is real GDP growth, <span class="font-mono text-xs">pb<sub>t</sub></span> is the primary fiscal balance (revenues minus non-interest spending), and <span class="font-mono text-xs">sfa<sub>t</sub></span> is the stock-flow adjustment (capturing exchange-rate valuation spikes on FX-denominated debt and off-budget disaster bailouts). When <span class="font-mono text-xs">r &gt; g</span>, debt snowballs automatically. Critically, climate-vulnerable EMDEs also face a <strong>"climate risk spread"</strong>—sovereign bond yields rise by 40–120+ bps due to physical climate risk, worsening <span class="font-mono text-xs">r</span> precisely when fiscal space is tightest.</p>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. Inside the IMF DIGNAD Model</h3>
+                  <p>The IMF’s ${gPill('DIGNAD', 'DIGNAD')} (Debt-Investment-Growth and Natural Disasters) model is a dynamic general equilibrium framework built around <strong>three interacting blocks</strong>: (1) <em>Households</em> (Ricardian savers + liquidity-constrained hand-to-mouth consumers), (2) <em>Firms</em> (tradable and non-tradable sectors using private and public capital), and (3) <em>Fiscal/Debt Policy</em> (taxation, concessional vs. commercial borrowing, and standard vs. climate-resilient public investment).</p>
+                  <p class="mt-2">When a natural disaster strikes, DIGNAD models <strong>three simultaneous shock channels</strong>: destruction of public infrastructure, destruction of private capital, and a temporary drop in Total Factor Productivity (TFP). DIGNAD’s landmark policy finding is that investing <em>ex-ante</em> in climate-resilient infrastructure—paired with external contingency funds/grants—dominates ex-post reconstruction debt: although resilient capital costs ~20% more upfront, it slashes post-disaster GDP contraction and reconstruction borrowing spikes.</p>
+                </div>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-3">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">Worked Numerical Example • Vulnerable EMDE (70% Debt/GDP, 6% GDP Cyclone Shock)</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white">Standard Infrastructure vs. Resilient Adaptation + Concessional Grants</h4>
+                  <div class="eq-box">Initial State: d₀ = 70%, r = 4.5%, g = 3.0%, pb = -0.5%. Year 4 Cyclone Shock = 6% of GDP.
+• Path A (Standard Infrastructure): Yr 4 GDP drops -4.8%, reconstruction sfa = +6.0% GDP &rArr; Debt/GDP spikes to 84.2% by Yr 5 and reaches 91.5% by Yr 10.
+• Path B (Resilient Adaptation + 50% Concessional Grant): Upfront pb dips -0.6% in Yrs 1–3, but Yr 4 damage is cut by 65% &rArr; Debt/GDP peaks at 75.8% and settles at 78.4% by Yr 10 (a 13.1 pp Resilience Dividend!).</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-indigo-500 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>Liquidity vs. Solvency Instruments:</strong> Climate Resilient Debt Clauses (CRDCs) pause debt service for 1–2 years after a disaster (providing vital <em>liquidity</em>), but they are NPV-neutral. For debt-distressed sovereigns facing <em>solvency</em> crises, CRDCs must be paired with concessional grants (GCF/FRLD), IMF RST 20-year financing, or Debt-for-Climate swaps.</p>
+                </div>
+              </div>
+            `,
+            labType: 'dignad-sim',
+            quiz: [
+              { q: 'In the IMF Debt Dynamics equation, what happens when r > g and primary balance (pb) = 0?', options: ['Debt/GDP declines', 'Debt/GDP rises automatically via a positive snowball effect', 'Debt/GDP stays constant', 'Inflation turns negative'], correct: 1, explanation: 'A positive (r − g) differential generates an automatic snowball increase in Debt/GDP.' },
+              { q: 'What are the three disaster shock channels modeled in IMF DIGNAD?', options: ['Tariffs, quotas, and sanctions', 'Public infrastructure destruction, private capital destruction, and TFP drop', 'Only interest rate hikes', 'Only population growth'], correct: 1, explanation: 'DIGNAD models simultaneous shocks to public capital, private capital, and Total Factor Productivity.' },
+              { q: 'Why does ex-ante resilient infrastructure dominate ex-post reconstruction debt in DIGNAD?', options: ['It is free to build', 'Despite ~20% higher upfront cost, it sharply dampens post-disaster GDP losses and reconstruction debt spikes', 'It eliminates all weather events', 'It requires no maintenance'], correct: 1, explanation: 'Resilient capital preserves productive capacity during shocks, delivering a lower long-term Debt/GDP trajectory.' }
+            ]
+          },
+          {
+            id: 'm3-3', code: 'Module 3.3', duration: '22 min', competencyIdx: 5,
+            title: 'Growth Diagnostics (HRV), Binding Constraints & Green Industrial Policy',
+            summary: 'Theory of the Second Best, the HRV decision tree & 4 diagnostic tests, and IMF WEO (2025/2026) Green Industrial Policy trade-offs and governance safeguards.',
+            tab1HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">1. Theory of the Second Best &amp; HRV Growth Diagnostics</h3>
+                  <p>Traditional Washington Consensus reforms prescribed a "laundry list" of simultaneous liberalization. Grounded in the <strong>Theory of the Second Best</strong>—which proves that removing a non-binding distortion while a binding distortion remains can actually <em>reduce</em> welfare—${gPill('HRV', 'Hausmann, Rodrik, and Velasco (HRV)')} developed a top-down diagnostic tree to isolate the single most binding constraint to private investment. Practitioners apply <strong>4 Diagnostic Tests</strong>: (1) high <em>shadow price</em> of the constraint (e.g., high real interest rates or high returns to schooling), (2) movements in the constraint produce strong growth responses, (3) agents actively <em>bypass</em> the constraint (e.g., diesel generators bypassing an unreliable grid), and (4) <em>"camel vs. hippo"</em> survival (industries intensive in the constrained factor fail to thrive).</p>
+                </div>
+
+                <!-- Custom SVG HRV Tree -->
+                <div class="p-4 sm:p-6 rounded-2xl bg-slate-950 border border-white/10 overflow-x-auto">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 mb-3">Analytical Diagram • HRV Growth Diagnostics Decision Tree</div>
+                  <svg viewBox="0 0 760 210" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans" text-anchor="middle">
+                    <rect x="250" y="10" width="260" height="40" rx="8" fill="rgba(245,158,11,0.22)" stroke="#f59e0b"/>
+                    <text x="380" y="34" fill="#fff" font-size="11.5" font-weight="700">Low Private Green Investment &amp; Growth</text>
+                    <line x1="380" y1="50" x2="380" y2="70" stroke="#64748b"/>
+                    <line x1="190" y1="70" x2="570" y2="70" stroke="#64748b"/>
+                    <line x1="190" y1="70" x2="190" y2="90" stroke="#64748b"/>
+                    <line x1="570" y1="70" x2="570" y2="90" stroke="#64748b"/>
+                    <rect x="75" y="90" width="230" height="38" rx="8" fill="rgba(99,102,241,0.18)" stroke="#6366f1"/>
+                    <text x="190" y="113" fill="#e0e7ff" font-size="11" font-weight="600">Low Return to Economic Activity</text>
+                    <rect x="455" y="90" width="230" height="38" rx="8" fill="rgba(16,185,129,0.18)" stroke="#10b981"/>
+                    <text x="570" y="113" fill="#d1fae5" font-size="11" font-weight="600">High Cost of Finance</text>
+                    <line x1="190" y1="128" x2="190" y2="145" stroke="#64748b"/>
+                    <line x1="95" y1="145" x2="285" y2="145" stroke="#64748b"/>
+                    <line x1="95" y1="145" x2="95" y2="160" stroke="#64748b"/>
+                    <line x1="285" y1="145" x2="285" y2="160" stroke="#64748b"/>
+                    <line x1="570" y1="128" x2="570" y2="145" stroke="#64748b"/>
+                    <line x1="475" y1="145" x2="665" y2="145" stroke="#64748b"/>
+                    <line x1="475" y1="145" x2="475" y2="160" stroke="#64748b"/>
+                    <line x1="665" y1="145" x2="665" y2="160" stroke="#64748b"/>
+                    <rect x="20" y="160" width="150" height="42" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569"/>
+                    <text x="95" y="178" fill="#fff" font-size="10" font-weight="600">Low Social Returns</text>
+                    <text x="95" y="192" fill="#94a3b8" font-size="8.5">Geography, Grid, Skills</text>
+                    <rect x="210" y="160" width="150" height="42" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569"/>
+                    <text x="285" y="178" fill="#fff" font-size="10" font-weight="600">Low Appropriability</text>
+                    <text x="285" y="192" fill="#94a3b8" font-size="8.5">Gov &amp; Market Failures</text>
+                    <rect x="400" y="160" width="150" height="42" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569"/>
+                    <text x="475" y="178" fill="#fff" font-size="10" font-weight="600">Bad Int'l Finance</text>
+                    <text x="475" y="192" fill="#94a3b8" font-size="8.5">Sovereign &amp; FX Spreads</text>
+                    <rect x="590" y="160" width="150" height="42" rx="8" fill="rgba(255,255,255,0.04)" stroke="#475569"/>
+                    <text x="665" y="178" fill="#fff" font-size="10" font-weight="600">Bad Local Finance</text>
+                    <text x="665" y="192" fill="#94a3b8" font-size="8.5">Low Savings / Intermed.</text>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">2. Modern Green Industrial Policy (IMF WEO 2025/2026 Findings)</h3>
+                  <p>Recent IMF World Economic Outlook (2025/2026) research recognizes that carbon pricing alone cannot solve <strong>learning-by-doing R&amp;D spillovers</strong> or <strong>grid/supply-chain coordination failures</strong>. However, poorly designed Green Industrial Policy carries heavy <strong>fiscal opportunity costs</strong> and <strong>cross-sector resource misallocation</strong>. To succeed, subsidies must embed strict governance safeguards: <strong>sunset clauses</strong>, <strong>transparent performance benchmarks</strong>, and <strong>export discipline</strong>.</p>
+                </div>
+              </div>
+            `,
+            tab2HTML: `
+              <div class="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-1">Worked Diagnostic Case</div>
+                  <h4 class="font-editorial text-2xl text-slate-900 dark:text-white mb-2">Applying the 4 HRV Tests to an EMDE Green Hydrogen Hub</h4>
+                  <p class="text-xs sm:text-sm">Suppose an EMDE has abundant solar/wind and low wages, yet zero private electrolyzer investment. Applying the 4 HRV tests reveals real borrowing rates of 14% (high shadow price of finance), firms trying to self-finance via offshore SPVs (bypassing local banks), and only low-capex service firms surviving ("camels" vs. capital-intensive "hippos"). <strong>Diagnosis:</strong> The binding constraint is <em>High Cost of Finance</em>, not labor regulation—meaning GCF blended finance and FX guarantees will unlock far more growth than labor-market deregulation.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-indigo-500 font-semibold mb-1">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Practitioner Nuance / Policy Pitfall
+                  </div>
+                  <p class="text-xs sm:text-sm"><strong>Rent-Seeking &amp; Protectionism:</strong> Without sunset clauses and export discipline, domestic-content requirements in green industrial policy can lock in high-cost, uncompetitive local monopolies—slowing decarbonization while draining scarce fiscal space.</p>
+                </div>
+              </div>
+            `,
+            labType: 'hrv-tree',
+            quiz: [
+              { q: 'Why does HRV Growth Diagnostics reject the "laundry list" approach to reform?', options: ['Reforms are illegal', 'Under the Theory of the Second Best, removing a non-binding distortion while a binding constraint remains can reduce welfare', 'All countries have identical constraints', 'Finance is never a constraint'], correct: 1, explanation: 'HRV targets the single binding constraint where policy action yields the highest marginal growth payoff.' },
+              { q: 'In HRV diagnostics, what does the "camel vs. hippo" test examine?', options: ['Wildlife conservation', 'Whether industries intensive in the suspected constrained factor fail to survive compared to less-intensive industries', 'Central bank reserves', 'Tariff rates'], correct: 1, explanation: 'If capital-intensive industries ("hippos") cannot survive while low-capital firms ("camels") thrive, finance is likely the binding constraint.' },
+              { q: 'According to IMF WEO (2025/2026) findings, which safeguards are essential for effective Green Industrial Policy?', options: ['Permanent, unconditional subsidies', 'Sunset clauses, transparent performance benchmarks, and export discipline', 'Eliminating carbon pricing', 'Closing borders to all trade'], correct: 1, explanation: 'Governance safeguards prevent rent-seeking and fiscal misallocation.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. STATE, THEME & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'cma_imf_v3';
+    let state = {
+      theme: 'dark',
+      view: 'dashboard', // 'dashboard' | 'tracker' | 'module' | 'vault'
+      activeModuleId: 'm1-1',
+      activeTab: 'bg', // 'bg' | 'mech' | 'lab' | 'assess'
+      trackerCopFilter: 'All',
+      trackerThemeFilter: 'All',
+      trackerSearch: '',
+      completedModules: {},
+      notes: {},
+      liveUpdates: {},
+      dashboardPulse: null,
+      quizAnswers: {},
+      caseDrills: {},
+      tutorHistory: {}
+    };
+
+    let activeCharts = [];
+    function destroyAllCharts() { activeCharts.forEach(c => { try { c.destroy(); } catch (e) {} }); activeCharts = []; }
+
+    function loadState() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = { ...state, ...JSON.parse(raw) }; } catch (e) {}
+      applyThemeClass();
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function applyThemeClass() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+      const icon = document.getElementById('theme-icon');
+      if (icon) { icon.setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon'); lucide.createIcons(); }
+    }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyThemeClass(); renderMain(); }
+
+    function getModuleContext(modId) {
+      for (const t of TRACKS) { const m = t.modules.find(x => x.id === modId); if (m) return { track: t, mod: m }; }
+      return { track: TRACKS[0], mod: TRACKS[0].modules[0] };
+    }
+    function getChartColors() {
+      const d = state.theme === 'dark';
+      return { text: d ? '#94a3b8' : '#475569', grid: d ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.08)' };
+    }
+
+    // =========================================================================
+    // 5. GEMINI API HELPER (With Exponential Backoff & Google Search Grounding)
+    // =========================================================================
+    async function callGemini({ userPrompt, systemPrompt, useSearch = false }) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = { contents: [{ parts: [{ text: userPrompt }] }] };
+      if (systemPrompt) payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+      if (useSearch) payload.tools = [{ google_search: {} }];
+
+      const delays = [1000, 2000, 4000, 8000, 16000];
+      for (let i = 0; i <= delays.length; i++) {
+        try {
+          const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const cand = data?.candidates?.[0];
+          const text = cand?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty response');
+          const sources = (cand?.groundingMetadata?.groundingAttributions || []).map(a => ({ uri: a.web?.uri, title: a.web?.title })).filter(s => s.uri && s.title);
+          return { text, sources };
+        } catch (err) {
+          if (i < delays.length) await new Promise(r => setTimeout(r, delays[i])); else throw err;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. UI HELPERS & GLOBAL SEARCH
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'bg-emerald-950/95 text-emerald-200 border-emerald-500/40' : type === 'error' ? 'bg-red-950/95 text-red-200 border-red-500/40' : 'bg-slate-900/95 text-white border-white/15';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-medium backdrop-blur-md transition-all ${cls}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    function fmtMd(text) {
+      if (!text) return '';
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-slate-900 dark:text-white">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`(.*?)`/g, '<code class="font-mono text-[11px] bg-slate-200/70 dark:bg-white/10 px-1 py-0.5 rounded">$1</code>')
+        .replace(/\n\n/g, '</p><p class="mt-2">').replace(/\n- /g, '<br>• ').replace(/\n/g, '<br>');
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById('sidebar'), ov = document.getElementById('sidebar-overlay');
+      if (open) { sb.classList.remove('-translate-x-full'); ov.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); ov.classList.add('hidden'); }
+    }
+    function toggleTutorDrawer(open) {
+      const d = document.getElementById('tutor-drawer'), b = document.getElementById('tutor-backdrop');
+      if (open) { d.classList.remove('drawer-closed'); d.classList.add('drawer-open'); b.classList.remove('hidden'); renderTutorMessages(); }
+      else { d.classList.add('drawer-closed'); d.classList.remove('drawer-open'); b.classList.add('hidden'); }
+    }
+    function navigateTo(view, modId = null, copFilter = null) {
+      state.view = view;
+      if (modId) { state.activeModuleId = modId; state.activeTab = 'bg'; }
+      if (copFilter) state.trackerCopFilter = copFilter;
+      saveState(); toggleSidebar(false);
+      document.getElementById('global-search-results').classList.add('hidden');
+      renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(q) {
+      const box = document.getElementById('global-search-results');
+      const query = (q || '').trim().toLowerCase();
+      if (!query) { box.classList.add('hidden'); return; }
+      const modHits = [];
+      TRACKS.forEach(t => t.modules.forEach(m => { if ((m.title + ' ' + m.summary + ' ' + m.code).toLowerCase().includes(query)) modHits.push({ t, m }); }));
+      const glHits = Object.entries(GLOSSARY).filter(([k, v]) => (k + ' ' + v.def + ' ' + v.cat).toLowerCase().includes(query)).slice(0, 4);
+      const dlgHits = UNFCCC_DIALOGUES.filter(d => (d.title + ' ' + d.context + ' ' + d.cop).toLowerCase().includes(query)).slice(0, 5);
+
+      if (!modHits.length && !glHits.length && !dlgHits.length) {
+        box.innerHTML = `<div class="p-4 text-xs text-slate-500">No matches for "${q.replace(/</g, '&lt;')}"</div>`;
+      } else {
+        box.innerHTML = `
+          ${modHits.length ? `<div class="px-3 py-1.5 text-[10px] font-mono uppercase text-slate-400 bg-slate-50 dark:bg-white/5">Modules</div>` + modHits.map(({ t, m }) => `
+            <button onclick="navigateTo('module','${m.id}')" class="w-full text-left px-3.5 py-2 hover:bg-indigo-500/10 border-b border-slate-100 dark:border-white/5 flex justify-between gap-2 cursor-pointer">
+              <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">${m.code}: ${m.title}</div>
+              <span class="text-[10px] font-mono text-indigo-500 shrink-0">Track ${t.number}</span>
+            </button>`).join('') : ''}
+          ${glHits.length ? `<div class="px-3 py-1.5 text-[10px] font-mono uppercase text-slate-400 bg-slate-50 dark:bg-white/5">Glossary Terms</div>` + glHits.map(([k, v]) => `
+            <button onclick="openGlossary('${k}'); document.getElementById('global-search-results').classList.add('hidden');" class="w-full text-left px-3.5 py-2 hover:bg-amber-500/10 border-b border-slate-100 dark:border-white/5 flex justify-between gap-2 cursor-pointer">
+              <div class="text-xs font-medium text-slate-900 dark:text-white">${k}</div>
+              <span class="text-[10px] font-mono text-amber-500 shrink-0">${v.cat}</span>
+            </button>`).join('') : ''}
+          ${dlgHits.length ? `<div class="px-3 py-1.5 text-[10px] font-mono uppercase text-slate-400 bg-slate-50 dark:bg-white/5">UNFCCC 2023–26 Tracker</div>` + dlgHits.map(d => `
+            <button onclick="state.trackerSearch='${d.title.slice(0,16).replace(/'/g,'')}'; navigateTo('tracker',null,'All')" class="w-full text-left px-3.5 py-2 hover:bg-emerald-500/10 border-b border-slate-100 dark:border-white/5 flex justify-between gap-2 cursor-pointer">
+              <div class="text-xs text-slate-900 dark:text-white truncate">${d.title}</div>
+              <span class="text-[10px] font-mono text-emerald-500 shrink-0">${d.cop}</span>
+            </button>`).join('') : ''}
+        `;
+      }
+      box.classList.remove('hidden');
+    }
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#global-search-input') && !e.target.closest('#global-search-results')) {
+        document.getElementById('global-search-results')?.classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 7. SIDEBAR RENDERER
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      let totalMods = 0, doneMods = 0;
+      TRACKS.forEach(t => t.modules.forEach(m => { totalMods++; if (state.completedModules[m.id]) doneMods++; }));
+      const pct = Math.round((doneMods / totalMods) * 100);
+      document.getElementById('top-mastery-bar').style.width = `${pct}%`;
+      document.getElementById('top-mastery-pct').textContent = `${pct}%`;
+      const vaultCount = Object.values(state.notes).filter(v => v && v.trim()).length + Object.values(state.liveUpdates).reduce((a, b) => a + (b?.length || 0), 0);
+      document.getElementById('vault-count-badge').textContent = vaultCount;
+
+      const accentDots = { indigo: 'bg-indigo-500', emerald: 'bg-emerald-500', amber: 'bg-amber-500' };
+      const activeCls = {
+        indigo: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-500',
+        emerald: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500',
+        amber: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500'
+      };
+
+      nav.innerHTML = `
+        <div class="space-y-1">
+          <button onclick="navigateTo('dashboard')" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${state.view === 'dashboard' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/10'}">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Executive Dashboard
+          </button>
+          <button onclick="navigateTo('tracker')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${state.view === 'tracker' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/10'}">
+            <span class="flex items-center gap-2.5"><i data-lucide="radar" class="w-4 h-4"></i> UNFCCC 2023–26 Tracker</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/20">24</span>
+          </button>
+        </div>
+        ${TRACKS.map(t => `
+          <div>
+            <div class="px-2 mb-1.5 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${accentDots[t.accent]}"></span>
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Track ${t.number}: ${t.shortTitle}</span>
+            </div>
+            <div class="space-y-0.5">
+              ${t.modules.map(m => {
+                const active = state.view === 'module' && state.activeModuleId === m.id;
+                const done = !!state.completedModules[m.id];
+                return `
+                  <button onclick="navigateTo('module','${m.id}')" class="w-full text-left px-3 py-2 rounded-lg text-xs border-l-2 transition-all flex items-start gap-2 cursor-pointer ${active ? activeCls[t.accent] + ' font-semibold' : 'border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-white/5'}">
+                    <span class="mt-0.5 shrink-0">${done ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>' : '<span class="block w-3 h-3 rounded-full border border-slate-400 dark:border-slate-600 mt-0.5"></span>'}</span>
+                    <span class="min-w-0 leading-snug"><span class="font-mono text-[10px] opacity-70 block">${m.code}</span>${m.title}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`).join('')}
+      `;
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. VIEW 1: EXECUTIVE DASHBOARD
+    // =========================================================================
+    function renderDashboard(container) {
+      let totalMods = 0, doneMods = 0, tracksDone = 0;
+      TRACKS.forEach(t => {
+        let td = 0;
+        t.modules.forEach(m => { totalMods++; if (state.completedModules[m.id]) { doneMods++; td++; } });
+        if (td === t.modules.length) tracksDone++;
+      });
+
+      const copCards = [
+        { name: 'COP28 Dubai', date: 'Dec 2023', tag: 'GST1, FRLD & GGA', img: PHOTOS.cop28, grad: 'from-indigo-950/90' },
+        { name: 'COP29 Baku', date: 'Nov 2024', tag: '$300B/$1.3T NCQG & Art. 6', img: PHOTOS.cop29, grad: 'from-slate-950/90' },
+        { name: 'COP30 Belém', date: 'Nov 2025', tag: '56 Decisions, Mutirão & 59 Ind.', img: PHOTOS.cop30, grad: 'from-emerald-950/90' },
+        { name: 'COP31 Antalya', date: 'Nov 2026', tag: 'AF Paris Transition, GST2 & JTM', img: PHOTOS.cop31, grad: 'from-amber-950/90' }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-8">
+          <!-- Atmospheric Hero -->
+          <section class="relative rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/15 shadow-2xl min-h-[250px] flex items-end p-6 sm:p-9 bg-slate-950">
+            <img src="${PHOTOS.hero}" onerror="this.style.display='none'" alt="Global Climate & Macro" class="absolute inset-0 w-full h-full object-cover opacity-40" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/70 to-indigo-950/40"></div>
+            <div class="relative z-10 w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11px] font-mono text-indigo-300 mb-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  IMF-COURSE-STYLE EXECUTIVE CURRICULUM • DEC 2026 EDITION
+                </div>
+                <h1 class="font-editorial text-4xl sm:text-5xl text-white leading-[1.08]">Climate Diplomacy, Technical Finance &amp; Macro-Fiscal Rigor.</h1>
+                <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">Deep conceptual foundations, worked numerical &amp; institutional examples, 24 tracked UNFCCC dialogues, and 5 live simulators across 3 executive tracks.</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button onclick="navigateTo('tracker')" class="px-4 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-slate-200 text-xs sm:text-sm font-semibold shadow-lg cursor-pointer">24 UNFCCC Dialogues &rarr;</button>
+                <button onclick="navigateTo('module','${state.activeModuleId}')" class="px-4 py-2.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold border border-indigo-400/30 cursor-pointer">Resume Lesson</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Live Telemetry KPI Row (SCF BA7 & 15th GCF Report) -->
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1"><span>Modules Mastered</span><i data-lucide="award" class="w-4 h-4 text-indigo-500"></i></div>
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">${doneMods}<span class="text-sm font-normal text-slate-400">/${totalMods}</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">${tracksDone}/3 Tracks completed</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1"><span>UNFCCC Dialogues</span><i data-lucide="radar" class="w-4 h-4 text-emerald-500"></i></div>
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">24</div>
+              <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">COP28 → COP31 tracked</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1"><span>Global Climate Finance</span><i data-lucide="trending-up" class="w-4 h-4 text-amber-500"></i></div>
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">$1.9T<span class="text-sm font-normal text-slate-400">/yr</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">2023–24 avg (SCF BA7)</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1"><span>GCF Approved Portfolio</span><i data-lucide="landmark" class="w-4 h-4 text-emerald-400"></i></div>
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">$20.4B</div>
+              <div class="text-[11px] text-slate-500 mt-1">359 projects / $80.4B w/ co-fin</div>
+            </div>
+          </section>
+
+          <!-- Executive Charts -->
+          <section class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-500 font-semibold">SCF BA7 &amp; NCQG Architecture</span>
+                  <h2 class="font-editorial text-2xl text-slate-900 dark:text-white">Global Climate Finance Trajectory (2022–2035)</h2>
+                </div>
+                <span class="font-mono text-[10px] px-2 py-1 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500">USD Billions</span>
+              </div>
+              <div class="relative h-[270px]"><canvas id="dashFinanceChart"></canvas></div>
+            </div>
+
+            <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6">
+              <div class="mb-4">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-semibold">Competency Telemetry</span>
+                <h2 class="font-editorial text-2xl text-slate-900 dark:text-white">Executive Mastery Radar</h2>
+              </div>
+              <div class="relative h-[270px]"><canvas id="dashRadarChart"></canvas></div>
+            </div>
+          </section>
+
+          <!-- 3 Track Launch Cards -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-editorial text-3xl text-slate-900 dark:text-white">Structured Executive Tracks</h2>
+              <span class="text-xs font-mono text-slate-500">9 IMF-Style Modules • 4 Tabs Each</span>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+              ${TRACKS.map(t => {
+                const tDone = t.modules.filter(m => state.completedModules[m.id]).length;
+                const tPct = Math.round((tDone / t.modules.length) * 100);
+                const badgeCol = t.accent === 'indigo' ? 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30' : t.accent === 'emerald' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' : 'bg-amber-500/20 text-amber-300 border-amber-400/30';
+                const barCol = t.accent === 'indigo' ? 'bg-indigo-500' : t.accent === 'emerald' ? 'bg-emerald-500' : 'bg-amber-500';
+                return `
+                  <div class="glass-card rounded-2xl overflow-hidden flex flex-col photo-zoom group hover:-translate-y-1 transition-all duration-300 shadow-lg">
+                    <div class="relative h-40 bg-slate-900 overflow-hidden">
+                      <img src="${t.photo}" onerror="this.style.display='none'" alt="${t.title}" class="w-full h-full object-cover opacity-65" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                      <span class="absolute top-3 left-3 font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full border backdrop-blur-md ${badgeCol}">TRACK 0${t.number}</span>
+                      <div class="absolute bottom-3 left-4 right-4"><h3 class="font-editorial text-2xl text-white leading-tight">${t.title}</h3></div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${t.description}</p>
+                      <div>
+                        <div class="flex justify-between text-[11px] font-mono text-slate-500 mb-1.5"><span>${tDone}/${t.modules.length} Modules</span><span>${tPct}%</span></div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden mb-4"><div class="h-full ${barCol}" style="width:${tPct}%"></div></div>
+                        <button onclick="navigateTo('module','${t.modules[0].id}')" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-indigo-600 text-white text-xs font-semibold transition-colors cursor-pointer">Enter Track ${t.number} &rarr;</button>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- 4 COP Summit Cards -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-editorial text-3xl text-slate-900 dark:text-white">Four-COP Negotiation Arc (2023–2026)</h2>
+              <button onclick="navigateTo('tracker',null,'All')" class="text-xs font-semibold text-indigo-500 hover:underline cursor-pointer">Open Full 24-Item Matrix &rarr;</button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${copCards.map(c => `
+                <button onclick="navigateTo('tracker',null,'${c.name}')" class="relative h-36 rounded-2xl overflow-hidden text-left p-4 flex flex-col justify-end border border-slate-200/80 dark:border-white/15 photo-zoom cursor-pointer bg-slate-950">
+                  <img src="${c.img}" onerror="this.style.display='none'" alt="${c.name}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+                  <div class="absolute inset-0 bg-gradient-to-t ${c.grad} via-slate-950/50 to-transparent"></div>
+                  <div class="relative z-10"><span class="font-mono text-[10px] text-slate-300 uppercase">${c.date}</span><div class="font-editorial text-2xl text-white leading-tight">${c.name}</div><div class="text-[11px] text-slate-300 mt-0.5">${c.tag}</div></div>
+                </button>`).join('')}
+            </div>
+          </section>
+
+          <!-- Live Global Pulse Widget -->
+          <section class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Grounded AI Intelligence</span>
+                <h2 class="font-editorial text-2xl text-slate-900 dark:text-white">Live Global Climate &amp; Macro Pulse</h2>
+              </div>
+              <button onclick="fetchDashboardPulse()" id="dash-pulse-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Pull Live Global Pulse
+              </button>
+            </div>
+            <div id="dash-pulse-body" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${state.dashboardPulse ? `<div class="p-4 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10"><div class="font-mono text-[10px] text-emerald-500 mb-2">UPDATED: ${state.dashboardPulse.timestamp}</div><div>${fmtMd(state.dashboardPulse.text)}</div></div>` : `<p class="text-slate-500">Click <strong>"Pull Live Global Pulse"</strong> to fetch real-time UNFCCC, GCF/MCF, and IMF macro-climate intelligence via Google Search grounding.</p>`}
+            </div>
+          </section>
+        </div>
+      `;
+      lucide.createIcons();
+      initDashboardCharts();
+    }
+
+    function initDashboardCharts() {
+      const col = getChartColors();
+      const ctx1 = document.getElementById('dashFinanceChart');
+      if (ctx1) {
+        activeCharts.push(new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: ['2022', '2023–24 (BA7)', '2026', '2030', '2035'],
+            datasets: [
+              { label: 'NCQG Core Goal ($B)', data: [115, 130, 165, 225, 300], backgroundColor: 'rgba(99, 102, 241, 0.8)', borderRadius: 6, order: 2 },
+              { label: 'Baku–Belém Roadmap ($B)', data: [250, 380, 560, 900, 1300], backgroundColor: 'rgba(16, 185, 129, 0.7)', borderRadius: 6, order: 3 },
+              { label: 'Total Global Flows ($B)', type: 'line', data: [1300, 1900, 2150, 2800, 3600], borderColor: '#f59e0b', borderWidth: 2.5, tension: 0.3, pointRadius: 4, order: 1 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: { x: { ticks: { color: col.text }, grid: { display: false } }, y: { ticks: { color: col.text }, grid: { color: col.grid }, title: { display: true, text: 'USD Billions', color: col.text, font: { size: 10 } } } },
+            plugins: { legend: { position: 'bottom', labels: { color: col.text, boxWidth: 10, font: { size: 10 } } } }
+          }
+        }));
+      }
+
+      const scores = [25, 25, 25, 25, 25, 25];
+      TRACKS.forEach(t => t.modules.forEach(m => {
+        if (state.completedModules[m.id]) scores[m.competencyIdx] = Math.min(100, scores[m.competencyIdx] + 45);
+        m.quiz.forEach((q, qi) => { if (state.quizAnswers[`${m.id}-${qi}`] === q.correct) scores[m.competencyIdx] = Math.min(100, scores[m.competencyIdx] + 10); });
+      }));
+      const ctx2 = document.getElementById('dashRadarChart');
+      if (ctx2) {
+        activeCharts.push(new Chart(ctx2, {
+          type: 'radar',
+          data: {
+            labels: ['UNFCCC Diplomacy', 'MCF Governance', 'Blended Finance', 'GCF Project Cycle', 'Macro-Fiscal/CBAM', 'Debt & HRV Growth'],
+            datasets: [{ label: 'Mastery %', data: scores, backgroundColor: 'rgba(99, 102, 241, 0.25)', borderColor: '#6366f1', pointBackgroundColor: '#10b981', borderWidth: 2 }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: col.grid }, angleLines: { color: col.grid }, pointLabels: { color: col.text, font: { size: 10 } } } },
+            plugins: { legend: { display: false } }
+          }
+        }));
+      }
+    }
+
+    async function fetchDashboardPulse() {
+      const btn = document.getElementById('dash-pulse-btn'), body = document.getElementById('dash-pulse-body');
+      btn.disabled = true; btn.textContent = 'Synthesizing...';
+      body.innerHTML = `<div class="p-5 text-center text-xs text-slate-400">Querying Google Search via Gemini AI...</div>`;
+      try {
+        const { text } = await callGemini({
+          systemPrompt: 'You are an IMF/Bloomberg Executive Briefing Editor in December 2026. Provide 3 crisp bullets covering (1) Post-COP31 UNFCCC follow-up, (2) GCF/MCF flows, and (3) IMF macro-climate/CBAM news. Max 180 words.',
+          userPrompt: 'Latest December 2026 global developments in UNFCCC COP31 follow-up, GCF/MCFs, and IMF climate macroeconomics.',
+          useSearch: true
+        });
+        state.dashboardPulse = { timestamp: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), text };
+        saveState(); renderMain(); showToast('Global Pulse updated!', 'success');
+      } catch (e) { btn.disabled = false; btn.textContent = 'Pull Live Global Pulse'; showToast('Could not fetch live pulse.', 'error'); }
+    }
+
+    // =========================================================================
+    // 9. UNFCCC 2023–2026 PROCESS & DIALOGUE TRACKER (WITH EXPANDABLE DRAWERS)
+    // =========================================================================
+    function buildTrackerHTML(isEmbedded = false) {
+      const cops = ['All', 'COP28 Dubai', 'COP29 Baku', 'COP30 Belém', 'COP31 Antalya'];
+      const themes = ['All', 'Finance & Art 2.1(c)', 'Mitigation & GST', 'Adaptation & GGA', 'Just Transition & Trade', 'Loss & Damage & Art 6', 'Governance & MCFs'];
+      const q = (state.trackerSearch || '').trim().toLowerCase();
+      const filtered = UNFCCC_DIALOGUES.filter(d =>
+        (state.trackerCopFilter === 'All' || d.cop === state.trackerCopFilter) &&
+        (state.trackerThemeFilter === 'All' || d.theme === state.trackerThemeFilter) &&
+        (!q || (d.title + ' ' + d.context + ' ' + d.mcfLinkage + ' ' + d.timeline).toLowerCase().includes(q))
+      );
+      const statusStyle = {
+        'Active': 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+        'Launched': 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+        'Concluded': 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30',
+        'Deferred/Deadlocked': 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
+      };
+      return `
+        <div class="space-y-5">
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-500 font-semibold">Exhaustive 3-Year Negotiation Matrix</span>
+                <h2 class="font-editorial text-2xl sm:text-3xl text-slate-900 dark:text-white mt-0.5">UNFCCC 2023–2026 Process &amp; Dialogue Tracker</h2>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">${filtered.length} / ${UNFCCC_DIALOGUES.length} Shown</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5">${cops.map(c => `<button onclick="state.trackerCopFilter='${c}'; renderMain()" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${state.trackerCopFilter === c ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300'}">${c}</button>`).join('')}</div>
+              <div class="flex flex-wrap gap-1.5">${themes.map(th => `<button onclick="state.trackerThemeFilter='${th}'; renderMain()" class="px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer ${state.trackerThemeFilter === th ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-transparent' : 'border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400'}">${th}</button>`).join('')}</div>
+              <input type="text" value="${state.trackerSearch}" oninput="state.trackerSearch=this.value; renderMain()" placeholder="Filter dialogues (e.g. Veredas, 59, JTM, CBAM, GST2, Santa Marta)..." class="w-full max-w-md px-3.5 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3.5">
+            ${filtered.map(d => `
+              <details class="glass-card rounded-2xl p-4 sm:p-5 group">
+                <summary class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200/80 dark:bg-white/10 text-slate-800 dark:text-slate-200">${d.cop}</span>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">${d.theme}</span>
+                    </div>
+                    <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border ${statusStyle[d.status] || ''}">${d.status}</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${d.title}</h3>
+                      <div class="font-mono text-[10px] text-slate-500 mt-0.5">${d.timeline}</div>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 acc-chevron shrink-0 text-slate-400 mt-1 transition-transform"></i>
+                  </div>
+                </summary>
+                <div class="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 space-y-2.5 text-xs">
+                  <p class="text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Mandate &amp; Dec 2026 Status:</strong> ${d.context}</p>
+                  <p class="text-emerald-700 dark:text-emerald-300 leading-snug p-2.5 rounded-lg bg-emerald-500/10"><strong>GCF / MCF Linkage:</strong> ${d.mcfLinkage}</p>
+                </div>
+              </details>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrackerView(container) {
+      container.innerHTML = buildTrackerHTML(false);
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 10. FOUR-TAB IMF-LESSON MODULE WORKSPACE
+    // =========================================================================
+    function renderModuleView(container) {
+      const { track, mod } = getModuleContext(state.activeModuleId);
+      const isDone = !!state.completedModules[mod.id];
+      const updatesCount = (state.liveUpdates[mod.id] || []).length;
+      document.getElementById('tutor-context-badge').textContent = `Synced: ${mod.code} (${mod.title})`;
+
+      const tabs = [
+        { id: 'bg', label: '1. Background & Foundations' },
+        { id: 'mech', label: '2. Mechanics & Worked Examples' },
+        { id: 'lab', label: '3. Interactive Lab' },
+        { id: 'assess', label: `4. Assessment, Case & Live (${updatesCount})` }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">Track ${track.number} • ${mod.code}</span>
+                <span class="text-xs font-mono text-slate-500">${mod.duration}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="fetchModuleBriefing('${mod.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i> Live Update (AI)
+                </button>
+                <button onclick="toggleModuleDone('${mod.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${isDone ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-300' : 'border-slate-300 dark:border-white/15 text-slate-700 dark:text-slate-300'}">${isDone ? '✓ Completed' : 'Mark Complete'}</button>
+              </div>
+            </div>
+            <h1 class="font-editorial text-3xl sm:text-4xl text-slate-900 dark:text-white leading-tight">${mod.title}</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${mod.summary}</p>
+
+            <div class="mt-6 border-b border-slate-200 dark:border-white/10 flex gap-1 sm:gap-2 overflow-x-auto">
+              ${tabs.map(t => `<button onclick="state.activeTab='${t.id}'; saveState(); renderMain()" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${state.activeTab === t.id ? 'border-indigo-500 text-indigo-600 dark:text-white' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}">${t.label}</button>`).join('')}
+            </div>
+          </div>
+
+          <div id="mod-tab-body"></div>
+        </div>
+      `;
+
+      const body = document.getElementById('mod-tab-body');
+      if (state.activeTab === 'bg') {
+        body.innerHTML = `<div class="glass-card rounded-2xl p-5 sm:p-8">${mod.tab1HTML}</div>`;
+      } else if (state.activeTab === 'mech') {
+        body.innerHTML = `<div class="glass-card rounded-2xl p-5 sm:p-8">${mod.tab2HTML}</div>`;
+      } else if (state.activeTab === 'lab') {
+        renderInteractiveLab(body, mod);
+      } else if (state.activeTab === 'assess') {
+        renderAssessmentTab(body, mod);
+      }
+      lucide.createIcons();
+    }
+
+    function toggleModuleDone(modId) {
+      state.completedModules[modId] = !state.completedModules[modId];
+      saveState(); renderSidebar(); renderMain();
+      showToast(state.completedModules[modId] ? 'Module marked complete!' : 'Marked incomplete', 'success');
+    }
+    function saveNote(modId, val) {
+      state.notes[modId] = val; saveState(); renderSidebar();
+      const el = document.getElementById('note-status'); if (el) el.textContent = 'Saved just now';
+    }
+
+    // =========================================================================
+    // 11. INTERACTIVE LABS & SIMULATORS
+    // =========================================================================
+    function renderInteractiveLab(container, mod) {
+      if (mod.labType === 'treaty-matrix') {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white">Treaty &amp; Legal Architecture Comparison Matrix</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead class="bg-slate-900 text-slate-200 font-mono uppercase">
+                  <tr><th class="p-3 rounded-tl-xl">Dimension</th><th class="p-3">UNFCCC (1992)</th><th class="p-3">Kyoto Protocol (1997)</th><th class="p-3 rounded-tr-xl">Paris Agreement (2015)</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-white/10 text-slate-700 dark:text-slate-300">
+                  <tr><td class="p-3 font-semibold">Mitigation Model</td><td class="p-3">Voluntary aims</td><td class="p-3">Top-down binding caps (Annex B only)</td><td class="p-3 text-indigo-500 font-semibold">Universal bottom-up 5-yr NDCs + GST ratchet</td></tr>
+                  <tr><td class="p-3 font-semibold">Differentiation</td><td class="p-3">Strict Annex I / Non-Annex I</td><td class="p-3">Strict Annex B / Non-Annex B</td><td class="p-3">Nuanced CBDR-RC "in light of national circumstances"</td></tr>
+                  <tr><td class="p-3 font-semibold">Transparency</td><td class="p-3">National Comms</td><td class="p-3">Strict Annex I MRV</td><td class="p-3">Universal ETF (Art. 13) &amp; BTRs (BTR1 2024)</td></tr>
+                  <tr><td class="p-3 font-semibold">Finance &amp; Markets</td><td class="p-3">Art. 11 (GEF)</td><td class="p-3">CDM (2% SoP to AF), JI</td><td class="p-3">Art. 9 + Art. 2.1(c) + Art. 6.4 (5% SoP to AF)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (mod.labType === 'embedded-tracker') {
+        container.innerHTML = buildTrackerHTML(true);
+      } else if (mod.labType === 'mcf-matcher') {
+        const scenarios = [
+          { label: 'LDC National Adaptation Plan + DAE Accreditation ($3M)', rec: 'GCF Readiness (RPSP) + GEF CBIT', why: '100% grant upstream capacity building; RPSP has funded 146 NAP grants across 122 countries.' },
+          { label: 'Community Coastal Resilience Pilot via National Entity ($8M)', rec: 'Adaptation Fund (Direct Access NIE)', why: '100% grants, fast Direct Access; can later scale into GCF via the AF–GCF Scaling-Up Framework.' },
+          { label: 'Coal-to-Clean Utility Transition with Sovereign Debt Swap ($400M)', rec: 'CIF ACT + GCF Concessional Debt/First-Loss + MDBs', why: 'Requires programmatic MDB scale combined with deep concessionality inside a Country Platform.' },
+          { label: 'Post-Cyclone Residual Loss & Damage Recovery ($25M)', rec: 'Fund for Responding to Loss & Damage (FRLD)', why: 'Dedicated mandate for residual L&D beyond adaptation limits.' }
+        ];
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white">MCF Mandate &amp; Instrument Matching Simulator</h3>
+            <p class="text-xs text-slate-500">Select a country financing need to diagnose the optimal MCF channel and instrument:</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${scenarios.map((s, i) => `<button onclick="document.getElementById('mcf-match-out').innerHTML='<div class=\\'font-mono text-[11px] text-emerald-500 uppercase\\'>Optimal Channel</div><div class=\\'font-semibold text-base text-slate-900 dark:text-white mt-0.5\\'>${s.rec}</div><p class=\\'text-xs mt-1\\'>${s.why}</p>'" class="text-left p-4 rounded-xl bg-slate-100/70 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-indigo-500 cursor-pointer"><div class="font-mono text-[10px] text-indigo-500">SCENARIO 0${i+1}</div><div class="text-xs font-semibold text-slate-900 dark:text-white mt-1">${s.label}</div></button>`).join('')}
+            </div>
+            <div id="mcf-match-out" class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs">Click a scenario above to run the MCF Complementarity matcher.</div>
+          </div>`;
+      } else if (mod.labType === 'blended-sim') {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 accent-emerald">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-4">Blended Finance Capital Stack &amp; Risk-Adjusted IRR / WACC Simulator</h3>
+            <div class="grid lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 space-y-3.5">
+                <div><div class="flex justify-between text-xs mb-1"><span>GCF First-Loss Equity (%)</span><span id="bf-fl-v" class="font-mono font-semibold text-emerald-500">15%</span></div><input type="range" id="bf-fl" min="5" max="45" value="15" oninput="runBlendedSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Commercial Senior Debt (%)</span><span id="bf-sd-v" class="font-mono font-semibold">50%</span></div><input type="range" id="bf-sd" min="20" max="75" value="50" oninput="runBlendedSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>PRG/PCG Guarantee Coverage (%)</span><span id="bf-gc-v" class="font-mono font-semibold">50%</span></div><input type="range" id="bf-gc" min="0" max="100" step="5" value="50" oninput="runBlendedSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Project Gross Return (%)</span><span id="bf-gr-v" class="font-mono font-semibold">11.5%</span></div><input type="range" id="bf-gr" min="5" max="20" step="0.5" value="11.5" oninput="runBlendedSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>FX Hedging Cost (%)</span><span id="bf-fx-v" class="font-mono font-semibold">2.5%</span></div><input type="range" id="bf-fx" min="0" max="7" step="0.25" value="2.5" oninput="runBlendedSim()" class="w-full"></div>
+              </div>
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-xl bg-slate-900 text-white"><div class="text-[10px] uppercase text-slate-400">Blended WACC</div><div id="bf-wacc" class="font-mono text-xl font-bold mt-0.5">7.8%</div></div>
+                  <div class="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30"><div class="text-[10px] uppercase text-emerald-500 font-semibold">Risk-Adj IRR</div><div id="bf-irr" class="font-mono text-xl font-bold text-emerald-500 mt-0.5">11.2%</div></div>
+                  <div class="p-3.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30"><div class="text-[10px] uppercase text-indigo-400 font-semibold">Mobilization</div><div id="bf-lev" class="font-mono text-xl font-bold text-indigo-400 mt-0.5">5.7x</div></div>
+                </div>
+                <div class="relative h-[230px]"><canvas id="labBlendedChart"></canvas></div>
+              </div>
+            </div>
+          </div>`;
+        runBlendedSim();
+      } else if (mod.labType === 'accred-diag') {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 accent-emerald space-y-5">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white">GCF Accreditation Tier &amp; Modality Diagnostic Tool</h3>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div><label class="text-xs block mb-1">Project Size ($M)</label><input type="number" id="ac-size" value="45" min="1" max="500" oninput="runAccredDiag()" class="w-full rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 px-3 py-2 text-sm font-mono"></div>
+              <div><label class="text-xs block mb-1">ESS Risk Profile</label><select id="ac-ess" onchange="runAccredDiag()" class="w-full rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 px-3 py-2 text-sm"><option value="C">Minimal / No Impact (Cat C)</option><option value="B" selected>Moderate / Site-Specific (Cat B)</option><option value="A">High / Irreversible (Cat A)</option></select></div>
+              <div><label class="text-xs block mb-1">Pipeline Horizon</label><select id="ac-pipe" onchange="runAccredDiag()" class="w-full rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 px-3 py-2 text-sm"><option value="single">Single Flagship Project</option><option value="multi">Multi-Project 5-Yr Pipeline</option></select></div>
+            </div>
+            <div id="ac-out" class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm"></div>
+          </div>`;
+        runAccredDiag();
+      } else if (mod.labType === 'gcf-scorer') {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 accent-emerald">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-4">GCF 6 Investment Criteria Proposal Scorer &amp; Readiness Gap Radar</h3>
+            <div class="grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-6 space-y-3">
+                ${['Impact Potential', 'Paradigm Shift', 'Sustainable Development', 'Needs of Recipient', 'Country Ownership', 'Efficiency & Effectiveness'].map((lbl, i) => `
+                  <div><div class="flex justify-between text-xs mb-1"><span>${i+1}. ${lbl}</span><span id="gcf-c${i}-v" class="font-mono font-semibold text-emerald-500">4 / 5</span></div><input type="range" id="gcf-c${i}" min="1" max="5" step="0.5" value="4" oninput="runGcfScorer()" class="w-full"></div>`).join('')}
+              </div>
+              <div class="lg:col-span-6 flex flex-col items-center">
+                <div class="relative w-full h-[250px]"><canvas id="labGcfRadar"></canvas></div>
+                <div id="gcf-verdict" class="mt-3 w-full p-3.5 rounded-xl text-xs font-medium text-center border"></div>
+              </div>
+            </div>
+          </div>`;
+        runGcfScorer();
+      } else if (mod.labType === 'cbam-sim') {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 accent-amber">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-4">Carbon Tax, Revenue Recycling &amp; EU CBAM Export Incidence Simulator</h3>
+            <div class="grid lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 space-y-4">
+                <div><div class="flex justify-between text-xs mb-1"><span>Domestic Carbon Price ($/tCO₂)</span><span id="cb-dom-v" class="font-mono font-semibold text-amber-500">$35</span></div><input type="range" id="cb-dom" min="0" max="100" value="35" oninput="runCbamSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>EU ETS / CBAM Price ($/tCO₂)</span><span id="cb-eu-v" class="font-mono font-semibold">$85</span></div><input type="range" id="cb-eu" min="40" max="150" value="85" oninput="runCbamSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Embedded Export Volume (MtCO₂)</span><span id="cb-vol-v" class="font-mono font-semibold">10 Mt</span></div><input type="range" id="cb-vol" min="1" max="50" value="10" oninput="runCbamSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Recycled to Household Transfers (%)</span><span id="cb-rec-v" class="font-mono font-semibold">40%</span></div><input type="range" id="cb-rec" min="0" max="100" step="5" value="40" oninput="runCbamSim()" class="w-full"></div>
+              </div>
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30"><div class="text-[10px] uppercase text-emerald-500 font-semibold">Domestic Revenue Retained</div><div id="cb-ret" class="font-mono text-xl font-bold text-emerald-500 mt-0.5">$350M</div></div>
+                  <div class="p-3.5 rounded-xl bg-red-500/15 border border-red-500/30"><div class="text-[10px] uppercase text-red-400 font-semibold">EU CBAM Border Liability</div><div id="cb-eu-liab" class="font-mono text-xl font-bold text-red-400 mt-0.5">$500M</div></div>
+                </div>
+                <div class="relative h-[220px]"><canvas id="labCbamChart"></canvas></div>
+              </div>
+            </div>
+          </div>`;
+        runCbamSim();
+      } else if (mod.labType === 'dignad-sim') {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 accent-amber">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white mb-4">IMF DIGNAD-Inspired Sovereign Debt &amp; Climate Shock Simulator</h3>
+            <div class="grid lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 space-y-2.5">
+                <div><div class="flex justify-between text-xs mb-1"><span>Initial Debt/GDP (d₀)</span><span id="dg-d0-v" class="font-mono font-semibold">70%</span></div><input type="range" id="dg-d0" min="30" max="120" value="70" oninput="runDignadSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Real Interest Rate (r)</span><span id="dg-r-v" class="font-mono font-semibold">4.5%</span></div><input type="range" id="dg-r" min="1" max="10" step="0.25" value="4.5" oninput="runDignadSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Real GDP Growth (g)</span><span id="dg-g-v" class="font-mono font-semibold">3.0%</span></div><input type="range" id="dg-g" min="0" max="8" step="0.25" value="3.0" oninput="runDignadSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Primary Balance (pb)</span><span id="dg-pb-v" class="font-mono font-semibold">-0.5%</span></div><input type="range" id="dg-pb" min="-4" max="4" step="0.25" value="-0.5" oninput="runDignadSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Yr 4 Disaster Shock (% GDP)</span><span id="dg-sh-v" class="font-mono font-semibold text-red-400">6.0%</span></div><input type="range" id="dg-sh" min="0" max="12" step="0.5" value="6.0" oninput="runDignadSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Resilient Adaptation Share (%)</span><span id="dg-res-v" class="font-mono font-semibold text-emerald-500">60%</span></div><input type="range" id="dg-res" min="0" max="100" step="10" value="60" oninput="runDignadSim()" class="w-full"></div>
+                <div><div class="flex justify-between text-xs mb-1"><span>Concessional Grant Share (%)</span><span id="dg-gr-v" class="font-mono font-semibold text-indigo-400">50%</span></div><input type="range" id="dg-gr" min="0" max="100" step="10" value="50" oninput="runDignadSim()" class="w-full"></div>
+              </div>
+              <div class="lg:col-span-7 flex flex-col justify-between">
+                <div class="relative h-[270px]"><canvas id="labDignadChart"></canvas></div>
+                <div id="dg-summary" class="mt-3 p-3.5 rounded-xl bg-slate-100/70 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs"></div>
+              </div>
+            </div>
+          </div>`;
+        runDignadSim();
+      } else if (mod.labType === 'hrv-tree') {
+        const nodes = [
+          { title: 'Low Social Returns', sub: 'Weak grid, human capital, or geography', rx: 'Targeted green public infrastructure (IMF C-PIMA), grid transmission co-investment, and technical reskilling.' },
+          { title: 'Low Appropriability', sub: 'PPA defaults, regulatory risk, coordination failure', rx: 'Green Industrial Policy with governance safeguards: transparent PPAs, sunset clauses, performance benchmarks, and export discipline.' },
+          { title: 'High Cost of Finance', sub: 'Sovereign risk premia, FX volatility, thin banks', rx: 'GCF first-loss blended finance, TCX FX hedging, IMF RST concessional anchor, and domestic green bond market deepening.' }
+        ];
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white">Interactive HRV Binding Constraint &amp; Green Industrial Policy Diagnostic</h3>
+            <div class="grid sm:grid-cols-3 gap-3">
+              ${nodes.map((n, i) => `<button onclick="document.getElementById('hrv-out').innerHTML='<strong class=\\'text-amber-500\\'>Prescription (${n.title}):</strong> ${n.rx}'" class="text-left p-4 rounded-xl bg-slate-100/70 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-amber-500 cursor-pointer"><div class="font-mono text-[10px] text-amber-500 mb-1">NODE 0${i+1}</div><div class="font-semibold text-sm text-slate-900 dark:text-white">${n.title}</div><div class="text-xs text-slate-500 mt-1">${n.sub}</div></button>`).join('')}
+            </div>
+            <div id="hrv-out" class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs sm:text-sm">Click any binding constraint node above to reveal the targeted IMF/Rodrik prescription.</div>
+          </div>`;
+      }
+    }
+
+    function runAccredDiag() {
+      const sz = +document.getElementById('ac-size').value || 45;
+      const ess = document.getElementById('ac-ess').value;
+      const pipe = document.getElementById('ac-pipe').value;
+      const tier = sz <= 10 ? 'Micro (≤$10M)' : sz <= 50 ? 'Small ($10M–$50M)' : sz <= 250 ? 'Medium ($50M–$250M)' : 'Large (>$250M)';
+      const sap = sz <= 25 && ess === 'C' ? 'Eligible for Simplified Approval Process (SAP)!' : 'Standard Full Funding Proposal (FP) required.';
+      const mod = pipe === 'single' ? 'Recommend <strong>PSAA</strong> (concurrent assessment, ~12–18 mos) to avoid 2–4 yr institutional queue.' : 'Recommend <strong>Full Institutional DAE Accreditation</strong> (5-yr renewable access for Country Platform).';
+      document.getElementById('ac-out').innerHTML = `<strong>Fit-for-Purpose Tier:</strong> ${tier} • <strong>ESS:</strong> Category ${ess}<br><strong>Modality:</strong> ${mod}<br><strong>Approval Track:</strong> ${sap}`;
+    }
+
+    function runBlendedSim() {
+      const fl = +document.getElementById('bf-fl').value, sd = +document.getElementById('bf-sd').value, gc = +document.getElementById('bf-gc').value, gr = +document.getElementById('bf-gr').value, fx = +document.getElementById('bf-fx').value;
+      const commEq = Math.max(0, 100 - fl - sd);
+      document.getElementById('bf-fl-v').textContent = `${fl}%`; document.getElementById('bf-sd-v').textContent = `${sd}%`; document.getElementById('bf-gc-v').textContent = `${gc}%`; document.getElementById('bf-gr-v').textContent = `${gr.toFixed(1)}%`; document.getElementById('bf-fx-v').textContent = `${fx.toFixed(2)}%`;
+      const sdRate = Math.max(4.5, 9.5 - (gc * 0.03) - (fl * 0.05));
+      const wacc = (fl * 2.0 + sd * sdRate + commEq * 14.0) / 100 + fx * 0.4;
+      const irr = gr - fx + (fl * 0.08) + (gc * 0.02);
+      const lev = ((sd + commEq) / Math.max(1, fl)).toFixed(1);
+      document.getElementById('bf-wacc').textContent = `${wacc.toFixed(2)}%`; document.getElementById('bf-irr').textContent = `${irr.toFixed(2)}%`; document.getElementById('bf-lev').textContent = `${lev}x`;
+      const col = getChartColors(); destroyAllCharts();
+      activeCharts.push(new Chart(document.getElementById('labBlendedChart'), {
+        type: 'bar',
+        data: { labels: ['Capital Stack (%)'], datasets: [{ label: 'GCF First-Loss', data: [fl], backgroundColor: '#10b981' }, { label: 'Commercial Equity', data: [commEq], backgroundColor: '#6366f1' }, { label: 'Commercial Senior Debt', data: [sd], backgroundColor: '#334155' }] },
+        options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { color: col.text } }, y: { stacked: true, max: 100, ticks: { color: col.text }, grid: { color: col.grid } } }, plugins: { legend: { position: 'bottom', labels: { color: col.text, font: { size: 10 } } } } }
+      }));
+    }
+
+    function runGcfScorer() {
+      const vals = [0,1,2,3,4,5].map(i => { const v = +document.getElementById(`gcf-c${i}`).value; document.getElementById(`gcf-c${i}-v`).textContent = `${v} / 5`; return v; });
+      const avg = vals.reduce((a, b) => a + b, 0) / 6;
+      const vEl = document.getElementById('gcf-verdict');
+      if (avg >= 4.0) { vEl.className = 'mt-3 w-full p-3.5 rounded-xl text-xs font-semibold text-center bg-emerald-500/15 border border-emerald-500/30 text-emerald-500'; vEl.textContent = `ITAP Verdict: HIGHLY BANKABLE (${avg.toFixed(2)}/5.0) — Ready for Board.`; }
+      else if (avg >= 3.0) { vEl.className = 'mt-3 w-full p-3.5 rounded-xl text-xs font-semibold text-center bg-amber-500/15 border border-amber-500/30 text-amber-500'; vEl.textContent = `ITAP Verdict: CONDITIONAL (${avg.toFixed(2)}/5.0) — Expect Conditions Precedent.`; }
+      else { vEl.className = 'mt-3 w-full p-3.5 rounded-xl text-xs font-semibold text-center bg-red-500/15 border border-red-500/30 text-red-400'; vEl.textContent = `ITAP Verdict: DEFERRED (${avg.toFixed(2)}/5.0) — Needs PPF Restructuring.`; }
+      const col = getChartColors(); destroyAllCharts();
+      activeCharts.push(new Chart(document.getElementById('labGcfRadar'), {
+        type: 'radar',
+        data: { labels: ['Impact', 'Paradigm Shift', 'Sust. Dev', 'Recipient Needs', 'Ownership', 'Efficiency'], datasets: [{ label: 'Score', data: vals, backgroundColor: 'rgba(16,185,129,0.25)', borderColor: '#10b981', borderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 5, ticks: { display: false }, grid: { color: col.grid }, angleLines: { color: col.grid }, pointLabels: { color: col.text, font: { size: 10 } } } }, plugins: { legend: { display: false } } }
+      }));
+    }
+
+    function runCbamSim() {
+      const dom = +document.getElementById('cb-dom').value, eu = +document.getElementById('cb-eu').value, vol = +document.getElementById('cb-vol').value, rec = +document.getElementById('cb-rec').value;
+      document.getElementById('cb-dom-v').textContent = `$${dom}`; document.getElementById('cb-eu-v').textContent = `$${eu}`; document.getElementById('cb-vol-v').textContent = `${vol} Mt`; document.getElementById('cb-rec-v').textContent = `${rec}%`;
+      const ret = dom * vol, liab = Math.max(0, eu - dom) * vol, tr = ret * (rec / 100), cap = ret - tr;
+      document.getElementById('cb-ret').textContent = `$${ret}M`; document.getElementById('cb-eu-liab').textContent = `$${liab}M`;
+      const col = getChartColors(); destroyAllCharts();
+      activeCharts.push(new Chart(document.getElementById('labCbamChart'), {
+        type: 'bar',
+        data: { labels: ['Household Transfers', 'Green CapEx', 'EU CBAM Tariff'], datasets: [{ label: 'USD Millions', data: [tr, cap, liab], backgroundColor: ['#10b981', '#6366f1', '#ef4444'], borderRadius: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { color: col.text } }, y: { ticks: { color: col.text }, grid: { color: col.grid } } }, plugins: { legend: { display: false } } }
+      }));
+    }
+
+    function runDignadSim() {
+      const d0 = +document.getElementById('dg-d0').value, r = +document.getElementById('dg-r').value / 100, g = +document.getElementById('dg-g').value / 100, pb = +document.getElementById('dg-pb').value, sh = +document.getElementById('dg-sh').value, res = +document.getElementById('dg-res').value / 100, gr = +document.getElementById('dg-gr').value / 100;
+      document.getElementById('dg-d0-v').textContent = `${d0}%`; document.getElementById('dg-r-v').textContent = `${(r*100).toFixed(2)}%`; document.getElementById('dg-g-v').textContent = `${(g*100).toFixed(2)}%`; document.getElementById('dg-pb-v').textContent = `${pb>0?'+':''}${pb.toFixed(2)}%`; document.getElementById('dg-sh-v').textContent = `${sh.toFixed(1)}%`; document.getElementById('dg-res-v').textContent = `${Math.round(res*100)}%`; document.getElementById('dg-gr-v').textContent = `${Math.round(gr*100)}%`;
+      const yrs = Array.from({ length: 11 }, (_, i) => `Yr ${i}`), bau = [d0], resilient = [d0];
+      for (let t = 1; t <= 10; t++) {
+        let gB = g, pbB = pb, sfB = 0; if (t === 4) { gB -= sh * 0.008; sfB = sh; }
+        bau.push(Number((bau[t-1] + ((r - gB)/(1 + gB))*bau[t-1] - pbB + sfB).toFixed(1)));
+        let gR = g, pbR = pb, sfR = 0;
+        if (t >= 1 && t <= 3) { pbR -= 1.0 * res * (1 - gr); }
+        if (t === 4) { gR -= sh * 0.008 * (1 - 0.7 * res); sfR = sh * (1 - 0.72 * res); }
+        resilient.push(Number((resilient[t-1] + ((r - gR)/(1 + gR))*resilient[t-1] - pbR + sfR).toFixed(1)));
+      }
+      document.getElementById('dg-summary').innerHTML = `<strong>Year 10 Resilience Dividend:</strong> Resilient + Grant path ends at <strong class="text-emerald-500">${resilient[10]}%</strong> vs <strong class="text-red-400">${bau[10]}%</strong> BAU (<strong>${(resilient[10]-bau[10]).toFixed(1)} pp</strong> Debt/GDP saved).`;
+      const col = getChartColors(); destroyAllCharts();
+      activeCharts.push(new Chart(document.getElementById('labDignadChart'), {
+        type: 'line',
+        data: { labels: yrs, datasets: [{ label: 'Standard Infra (BAU)', data: bau, borderColor: '#ef4444', borderWidth: 2.5, tension: 0.25 }, { label: 'Resilient Infra + Concessional Grant', data: resilient, borderColor: '#10b981', borderWidth: 2.5, tension: 0.25 }] },
+        options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { color: col.text } }, y: { ticks: { color: col.text }, grid: { color: col.grid }, title: { display: true, text: 'Debt / GDP (%)', color: col.text } } }, plugins: { legend: { position: 'bottom', labels: { color: col.text, font: { size: 10 } } } } }
+      }));
+    }
+
+    // =========================================================================
+    // 12. TAB 4: ASSESSMENT, AI CASE DRILL, LIVE UPDATES & NOTES
+    // =========================================================================
+    function renderAssessmentTab(container, mod) {
+      const drill = state.caseDrills[mod.id];
+      const updates = state.liveUpdates[mod.id] || [];
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- MCQs -->
+          <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <h3 class="font-editorial text-2xl text-slate-900 dark:text-white">Analytical Mastery Check (3 MCQs)</h3>
+            ${mod.quiz.map((item, qi) => {
+              const key = `${mod.id}-${qi}`, sel = state.quizAnswers[key], ans = sel !== undefined;
+              return `
+                <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+                  <div class="text-sm font-semibold text-slate-900 dark:text-white mb-3"><span class="font-mono text-indigo-500 mr-1.5">Q${qi+1}.</span>${item.q}</div>
+                  <div class="space-y-2">${item.options.map((opt, oi) => {
+                    let cls = 'bg-white dark:bg-slate-900/80 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500';
+                    if (ans) { if (oi === item.correct) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-semibold'; else if (oi === sel) cls = 'bg-red-500/15 border-red-500 text-red-700 dark:text-red-300'; }
+                    return `<button onclick="state.quizAnswers['${key}']=${oi}; saveState(); renderMain();" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm cursor-pointer ${cls}">${opt}</button>`;
+                  }).join('')}</div>
+                  ${ans ? `<div class="mt-3 text-xs p-3 rounded-lg bg-indigo-500/10 text-slate-700 dark:text-indigo-200"><strong>Explanation:</strong> ${item.explanation}</div>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+
+          <!-- AI Policy Case Drill -->
+          <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div><span class="text-[10px] font-mono uppercase text-amber-500 font-semibold">AI IMF / Policy Case Study</span><h3 class="font-editorial text-2xl text-slate-900 dark:text-white">Executive Oral Defense &amp; Critique</h3></div>
+              <button onclick="generateDrill('${mod.id}')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold cursor-pointer">Generate Fresh Case</button>
+            </div>
+            <div id="drill-loader" class="hidden text-xs text-slate-400">Drafting executive scenario...</div>
+            ${drill ? `
+              <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-xs sm:text-sm leading-relaxed">${fmtMd(drill.scenario)}</div>
+              <textarea id="drill-input" rows="3" placeholder="Draft your policy recommendation..." class="w-full rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-3 text-xs sm:text-sm text-slate-900 dark:text-white">${drill.response || ''}</textarea>
+              <button onclick="evaluateDrill('${mod.id}')" id="drill-eval-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">Submit for Candid Critique</button>
+              ${drill.feedback ? `<div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs sm:text-sm leading-relaxed">${fmtMd(drill.feedback)}</div>` : ''}
+            ` : `<p class="text-xs text-slate-500">Click "Generate Fresh Case" for an IMF/GCF Board-level policy dilemma.</p>`}
+          </div>
+
+          <!-- Live Updates Feed -->
+          <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div><h3 class="font-editorial text-2xl text-slate-900 dark:text-white">Live Intelligence Briefings (Gemini + Search)</h3></div>
+              <button onclick="fetchModuleBriefing('${mod.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">Fetch Fresh Briefing</button>
+            </div>
+            <div id="mod-live-loader" class="hidden text-xs text-slate-400">Synthesizing live grounded briefing...</div>
+            ${updates.length === 0 ? `<p class="text-xs text-slate-500">No live briefings saved yet for ${mod.code}.</p>` : updates.map((u, idx) => `
+              <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-2">
+                <div class="flex justify-between items-center"><span class="font-mono text-[10px] text-emerald-500">${u.timestamp}</span><button onclick="state.liveUpdates['${mod.id}'].splice(${idx},1); saveState(); renderSidebar(); renderMain();" class="text-[11px] text-slate-400 hover:text-red-400 cursor-pointer">Delete</button></div>
+                <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${fmtMd(u.text)}</div>
+                ${u.sources?.length ? `<div class="pt-2 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-1.5">${u.sources.slice(0,4).map(s => `<a href="${s.uri}" target="_blank" class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-500 hover:underline truncate max-w-[200px]">${s.title}</a>`).join('')}</div>` : ''}
+              </div>`).join('')}
+          </div>
+
+          <!-- Personal Notes -->
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2"><span class="text-xs font-mono uppercase text-slate-500 font-semibold">Personal Executive Notes (${mod.code})</span><span id="note-status" class="text-[11px] font-mono text-slate-400">Auto-saved</span></div>
+            <textarea rows="3" oninput="saveNote('${mod.id}', this.value)" placeholder="Capture country-specific applications, negotiation angles, or questions..." class="w-full rounded-xl bg-slate-100/70 dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 p-3 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">${state.notes[mod.id] || ''}</textarea>
+          </div>
+        </div>`;
+    }
+
+    async function fetchModuleBriefing(modId) {
+      state.activeTab = 'assess'; saveState(); renderMain();
+      document.getElementById('mod-live-loader')?.classList.remove('hidden');
+      const { track, mod } = getModuleContext(modId);
+      try {
+        const { text, sources } = await callGemini({
+          systemPrompt: 'You are an IMF & Climate Policy Analyst in December 2026. Provide a crisp executive update with **Key Developments**, **Policy/MCF Implications**, and **Watchpoints**. Max 200 words.',
+          userPrompt: `Latest late 2025–Dec 2026 developments for ${mod.code}: ${mod.title} (Track ${track.number}: ${track.title}).`,
+          useSearch: true
+        });
+        if (!state.liveUpdates[modId]) state.liveUpdates[modId] = [];
+        state.liveUpdates[modId].unshift({ timestamp: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), text, sources });
+        saveState(); renderSidebar(); renderMain(); showToast('Live briefing saved!', 'success');
+      } catch (e) { document.getElementById('mod-live-loader')?.classList.add('hidden'); showToast('Failed to fetch briefing.', 'error'); }
+    }
+
+    async function generateDrill(modId) {
+      document.getElementById('drill-loader')?.classList.remove('hidden');
+      const { mod } = getModuleContext(modId);
+      try {
+        const { text } = await callGemini({
+          systemPrompt: 'You are an IMF Mission Chief / GCF Board Chair. Write a 1-paragraph realistic country/finance dilemma with concrete numbers and 2 tough questions. Max 160 words.',
+          userPrompt: `Create an IMF/Policy Case Study for ${mod.code}: ${mod.title}.`
+        });
+        state.caseDrills[modId] = { scenario: text, response: '', feedback: '' };
+        saveState(); renderMain();
+      } catch (e) { showToast('Failed to generate case.', 'error'); }
+    }
+
+    async function evaluateDrill(modId) {
+      const val = document.getElementById('drill-input')?.value?.trim();
+      if (!val) return showToast('Write a response first.', 'info');
+      const btn = document.getElementById('drill-eval-btn'); btn.disabled = true; btn.textContent = 'Evaluating...';
+      state.caseDrills[modId].response = val;
+      try {
+        const { text } = await callGemini({
+          systemPrompt: 'You are a candid IMF/GCF examiner. Critique the candidate response: strengths, 2 technical blind spots, and a score out of 10. Concise.',
+          userPrompt: `Scenario:\n${state.caseDrills[modId].scenario}\n\nResponse:\n${val}`
+        });
+        state.caseDrills[modId].feedback = text; saveState(); renderMain(); showToast('Critique ready!', 'success');
+      } catch (e) { btn.disabled = false; btn.textContent = 'Submit for Candid Critique'; showToast('Evaluation failed.', 'error'); }
+    }
+
+    // =========================================================================
+    // 13. VAULT VIEW & AI TUTOR
+    // =========================================================================
+    function renderVaultView(container) {
+      const items = [];
+      TRACKS.forEach(t => t.modules.forEach(m => {
+        const note = state.notes[m.id], updates = state.liveUpdates[m.id] || [];
+        if ((note && note.trim()) || updates.length) items.push({ m, note, updates });
+      }));
+      container.innerHTML = `
+        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <div><h1 class="font-editorial text-3xl text-slate-900 dark:text-white">Saved Briefings &amp; Notes Vault</h1><p class="text-xs text-slate-500 mt-1">Persisted locally across all 9 modules.</p></div>
+            <button onclick="navigateTo('dashboard')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/15 text-xs font-semibold cursor-pointer">&larr; Dashboard</button>
+          </div>
+          ${items.length === 0 ? `<p class="text-sm text-slate-500">Your vault is empty. Save notes or fetch live AI briefings inside any module.</p>` : items.map(({ m, note, updates }) => `
+            <div class="p-5 rounded-2xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-3">
+              <div class="flex justify-between items-center"><span class="font-semibold text-sm text-indigo-500">${m.code}: ${m.title}</span><button onclick="navigateTo('module','${m.id}')" class="text-xs hover:underline cursor-pointer">Open &rarr;</button></div>
+              ${note && note.trim() ? `<div class="p-3 rounded-xl bg-white dark:bg-slate-900 text-xs whitespace-pre-wrap">${note.replace(/</g, '&lt;')}</div>` : ''}
+              ${updates.map(u => `<div class="p-3 rounded-xl bg-white dark:bg-slate-900 text-xs"><div class="font-mono text-[10px] text-emerald-500 mb-1">${u.timestamp}</div>${fmtMd(u.text)}</div>`).join('')}
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderTutorMessages() {
+      const box = document.getElementById('tutor-messages');
+      const key = state.view === 'module' ? state.activeModuleId : 'global';
+      const hist = state.tutorHistory[key] || [];
+      if (!hist.length) {
+        box.innerHTML = `<div class="p-4 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-600 dark:text-slate-300">Ask me for formula intuition, COP31 negotiation angles, GCF criteria comparisons, or DIGNAD/HRV walkthroughs.</div>`;
+        return;
+      }
+      box.innerHTML = hist.map(m => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[88%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${m.role === 'user' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200'}">
+            ${m.role === 'user' ? m.text.replace(/</g, '&lt;') : fmtMd(m.text)}
+          </div>
+        </div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickTutor(txt) { document.getElementById('tutor-input').value = txt; handleTutorSubmit(new Event('submit')); }
+    function clearTutorChat() { state.tutorHistory[state.view === 'module' ? state.activeModuleId : 'global'] = []; saveState(); renderTutorMessages(); }
+
+    async function handleTutorSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('tutor-input'), txt = inp.value.trim();
+      if (!txt) return;
+      const key = state.view === 'module' ? state.activeModuleId : 'global';
+      if (!state.tutorHistory[key]) state.tutorHistory[key] = [];
+      state.tutorHistory[key].push({ role: 'user', text: txt });
+      inp.value = ''; renderTutorMessages();
+      const btn = document.getElementById('tutor-send-btn'); btn.disabled = true; btn.textContent = '...';
+      const ctxLabel = state.view === 'module' ? getModuleContext(state.activeModuleId).mod.title : 'Executive Dashboard & UNFCCC 2023–2026 Architecture';
+      try {
+        const { text } = await callGemini({
+          systemPrompt: `You are an elite IMF Senior Economist & Senior UNFCCC/GCF Advisor (Dec 2026). Context: ${ctxLabel}. Be crisp, rigorous, and structured.`,
+          userPrompt: state.tutorHistory[key].slice(-6).map(m => `${m.role}: ${m.text}`).join('\n')
+        });
+        state.tutorHistory[key].push({ role: 'model', text }); saveState(); renderTutorMessages();
+      } catch (err) {
+        state.tutorHistory[key].push({ role: 'model', text: 'Connection error. Please try again.' }); renderTutorMessages();
+      } finally { btn.disabled = false; btn.textContent = 'Send'; }
+    }
+
+    // =========================================================================
+    // 14. MAIN ROUTER & INIT
+    // =========================================================================
+    function renderMain() {
+      destroyAllCharts();
+      const c = document.getElementById('main-content');
+      if (state.view === 'dashboard') renderDashboard(c);
+      else if (state.view === 'tracker') renderTrackerView(c);
+      else if (state.view === 'vault') renderVaultView(c);
+      else renderModuleView(c);
+    }
+    function renderAll() { renderSidebar(); renderMain(); }
+    window.addEventListener('DOMContentLoaded', () => { loadState(); renderAll(); });
+  </script>
+</body>
+</html>
